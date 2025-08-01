@@ -1,10 +1,15 @@
 import React from 'react';
-import { Button } from '@/components/ui/button';
+import Navbar from './components/Navbar';
+import RecipeNameInput from './components/RecipeNameInput';
+import IngredientsTable from './IngredientsTable';
+import { ComboboxDemo } from './components/Combobox';
 
 const App = () => {
   return (
     <div>
-      <Button>sss</Button>
+      <Navbar />
+      <RecipeNameInput />
+      <IngredientsTable />
     </div>
   )
 }
