@@ -1,11 +1,12 @@
-import { Button } from "@/components/ui/button";
+import React from 'react';
+import { Button } from '@/components/ui/button';
 
-function App() {
+const App = () => {
   return (
-    <div className="flex min-h-svh flex-col items-center justify-center">
-      <Button className={"bg-outline"}>Click me</Button>
+    <div>
+      <Button>sss</Button>
     </div>
   )
 }
 
-export default App
+export default App;
