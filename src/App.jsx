@@ -1,15 +1,16 @@
 import React from 'react';
 import Navbar from './components/Navbar';
 import RecipeNameInput from './components/RecipeNameInput';
-import IngredientsTable from './IngredientsTable';
-import { ComboboxDemo } from './components/Combobox';
+import IngredientsTable from './components/IngredientsTable';
+import MainLayout from './layouts/MainLayout';
 
 const App = () => {
   return (
     <div>
-      <Navbar />
-      <RecipeNameInput />
+
+      <MainLayout />
       <IngredientsTable />
+
     </div>
   )
 }

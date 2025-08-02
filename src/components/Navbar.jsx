@@ -3,10 +3,10 @@ import { Calculator } from 'lucide-react';
 
 const Navbar = () => {
   return (
-    <div className='bg-primary flex items-center gap-2 p-5'>
+    <div className='bg-primary flex items-center gap-2 p-4'>
 
-      <Calculator color='white' size={54}/>
-      <h1 className='text-white font-bold text-4xl'>Pricer</h1>
+      <Calculator color='white' size={24}/>
+      <h1 className='text-white font-bold text-xl'>PriceChecker ni Neil</h1>
 
     </div>
   )

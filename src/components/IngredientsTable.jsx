@@ -8,7 +8,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 
-import { ComboboxDemo } from "./components/Combobox";
+import { ComboboxDemo } from "./Combobox";
 
 const IngredientsTable = () => {
   return (
