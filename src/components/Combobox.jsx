@@ -12,37 +12,46 @@ import {
   CommandInput,
   CommandItem,
   CommandList,
-} from "@/components/ui/command"
+} from "@/components/ui/command";
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
-} from "@/components/ui/popover"
+} from "@/components/ui/popover";
 
-const frameworks = [
+
+
+const units = [
   {
-    value: "chicken",
-    label: "Chicken Breast",
+    value: "g",
+    label: "g",
   },
   {
-    value: "sveltekit",
-    label: "SvelteKit",
+    value: "kg",
+    label: "kg",
   },
   {
-    value: "nuxt.js",
-    label: "Nuxt.js",
+    value: "oz",
+    label: "oz", 
   },
   {
-    value: "remix",
-    label: "Remix",
+    value: "lbs",
+    label: "lbs",
   },
   {
-    value: "astro",
-    label: "Astro",
+    value: "mg",
+    label: "mg",
+
+    value: "mL",
+    label: "mL",
+
+    value: "L",
+    label: "L",
   },
 ]
 
-export function ComboboxDemo() {
+const Combobox = () => {
+
   const [open, setOpen] = React.useState(false)
   const [value, setValue] = React.useState("")
 
@@ -53,34 +62,34 @@ export function ComboboxDemo() {
           variant="outline"
           role="combobox"
           aria-expanded={open}
-          className="w-[200px] justify-between"
+          className="w-[100px] justify-between"
         >
           {value
-            ? frameworks.find((framework) => framework.value === value)?.label
-            : "Select framework..."}
+            ? units.find((unit) => unit.value === value)?.label
+            : "Select unit..."}
           <ChevronDown className="opacity-50" />
         </Button>
       </PopoverTrigger>
       <PopoverContent className="w-[200px] p-0">
         <Command>
-          <CommandInput placeholder="Search framework..." className="h-9" />
+          <CommandInput placeholder="Search unit..." className="h-9" />
           <CommandList>
-            <CommandEmpty>No framework found.</CommandEmpty>
+            <CommandEmpty>No unit found.</CommandEmpty>
             <CommandGroup>
-              {frameworks.map((framework) => (
+              {units.map((unit) => (
                 <CommandItem
-                  key={framework.value}
-                  value={framework.value}
+                  key={unit.value}
+                  value={unit.value}
                   onSelect={(currentValue) => {
                     setValue(currentValue === value ? "" : currentValue)
                     setOpen(false)
                   }}
                 >
-                  {framework.label}
+                  {unit.label}
                   <Check
                     className={cn(
                       "ml-auto",
-                      value === framework.value ? "opacity-100" : "opacity-0"
+                      value === unit.value ? "opacity-100" : "opacity-0"
                     )}
                   />
                 </CommandItem>
@@ -92,3 +101,6 @@ export function ComboboxDemo() {
     </Popover>
   )
 }
+
+export default Combobox;
+
