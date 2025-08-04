@@ -14,7 +14,7 @@ const App = () => {
 
       <Navbar />
 
-      <main className='flex gap-5'>
+      <main className='flex'>
         <Sidebar />
         <IngredientsPage />
       </main>

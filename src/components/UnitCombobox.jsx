@@ -47,10 +47,13 @@ const units = [
 
     value: "L",
     label: "L",
-  },
+
+    value: "piece",
+    label: "piece"
+  }
 ]
 
-const Combobox = () => {
+const UnitCombobox = () => {
 
   const [open, setOpen] = React.useState(false)
   const [value, setValue] = React.useState("")
@@ -62,7 +65,7 @@ const Combobox = () => {
           variant="outline"
           role="combobox"
           aria-expanded={open}
-          className="w-[100px] justify-between"
+          className="w-[120px] mb-8 justify-between"
         >
           {value
             ? units.find((unit) => unit.value === value)?.label
@@ -102,5 +105,5 @@ const Combobox = () => {
   )
 }
 
-export default Combobox;
+export default UnitCombobox;
 

@@ -1,21 +1,33 @@
 import {
   Card,
-  CardAction,
   CardContent,
   CardDescription,
-  CardFooter,
   CardHeader,
   CardTitle,
-} from "@/components/ui/card"
+} from "@/components/ui/card";
 
 import IngredientsTable from "../IngredientsTable";
+import IngredientForm from "../IngredientForm";
 
 const IngredientsPage = () => {
   return (
 
-    <div>
+    <div className="flex flex-row gap-5 w-full justify-center items-start mt-5 ml-5 mr-5">
 
-      <Card className='mt-5 w-full'>
+      <Card className='w-xl'>
+
+        <CardHeader>
+          <CardTitle className='text-3xl'>Insert Ingredient</CardTitle>
+          <CardDescription className='text-[16px]'>Enter your ingredient details below.</CardDescription>
+        </CardHeader>
+
+        <CardContent>
+          <IngredientForm />
+        </CardContent>
+      
+      </Card>
+
+      <Card className='w-full'>
 
         <CardHeader>
           <CardTitle className='text-3xl'>Ingredients Table</CardTitle>
@@ -23,12 +35,11 @@ const IngredientsPage = () => {
         </CardHeader>
 
         <CardContent>
-
           <IngredientsTable />
-
         </CardContent>
       
       </Card>
+      
     </div>
     
   )
