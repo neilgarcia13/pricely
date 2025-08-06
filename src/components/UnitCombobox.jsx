@@ -1,6 +1,6 @@
 "use client"
 
-import * as React from "react"
+import { useState } from "react"
 import { Check, ChevronDown } from "lucide-react"
 
 import { cn } from "@/lib/utils"
@@ -42,19 +42,22 @@ const UnitCombobox = ({value, onValueChange}) => {
     {
       value: "mg",
       label: "mg",
-
+    },
+    {
       value: "mL",
       label: "mL",
-
+    },
+    {
       value: "L",
       label: "L",
-
+    },
+    {
       value: "piece",
-      label: "piece"
-    }
+      label: "piece",
+    },
   ]
 
-  const [open, setOpen] = React.useState(false)
+  const [open, setOpen] = useState(false);
 
   return (
     <Popover open={open} onOpenChange={setOpen}>
@@ -63,6 +66,7 @@ const UnitCombobox = ({value, onValueChange}) => {
           variant="outline"
           role="combobox"
           aria-expanded={open}
+          required
           className="w-full mb-8 justify-between"
         >
           {value || "Select unit..."}
@@ -71,10 +75,10 @@ const UnitCombobox = ({value, onValueChange}) => {
       </PopoverTrigger>
       <PopoverContent className="w-[200px] p-0">
         <Command>
-          <CommandInput placeholder="Search unit..." className="h-99  " />
+          <CommandInput placeholder="Search unit..." className="h-9" />
           <CommandList>
             <CommandEmpty>No unit found.</CommandEmpty>
-            <CommandGroup>
+            <CommandGroup required>
               {units.map((unit) => (
                 <CommandItem
                   key={unit.value}

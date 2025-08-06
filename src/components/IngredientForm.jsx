@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -9,14 +9,25 @@ import UnitCombobox from "./UnitCombobox";
 const IngredientForm = () => {
 
   const [ingredientName, setIngredientName] = useState('');
-  const [packagePrice, setPackagePrice] = useState('');
-  const [qtyPerPack, setQtyPerPack] = useState('');
+  const [packagePrice, setPackagePrice] = useState(0);
+  const [qtyPerPack, setQtyPerPack] = useState(0);
   const [unitValue, setUnitValue] = useState('');
-  const [unitCost, setUnitCost] = useState('');
+  const [unitCost, setUnitCost] = useState(0);
+
+  const [error, setError] = useState("");
 
   const submitForm = (e) => {
 
     e.preventDefault();
+
+    if (!unitValue) {
+      setError("Unit is required.");
+      return;
+    }
+
+    setError('');
+
+    calculateUnitCost();
 
     const newIngredient = {
 
@@ -28,8 +39,6 @@ const IngredientForm = () => {
 
     }
 
-    calculateUnitCost();
-
     console.log(newIngredient);
 
   }
@@ -40,6 +49,12 @@ const IngredientForm = () => {
     setUnitCost(unitCost);
 
   }
+
+  useEffect(() => {
+
+    calculateUnitCost();
+
+  }, [packagePrice, qtyPerPack])
 
   return (
     <>
@@ -62,6 +77,7 @@ const IngredientForm = () => {
         <Input 
           className='mb-8' 
           type='number' id='packagePrice' placeholder='Enter package price in peso'
+          min='1'
           required
           value={packagePrice}
           onChange={(e) => setPackagePrice(e.target.value)}>
@@ -73,6 +89,8 @@ const IngredientForm = () => {
         <Input 
           className='mb-8' 
           type='number' id='qtyPerPack' placeholder='Enter quantity per pack'
+          min='1'
+          max='5'
           required
           value={qtyPerPack}
           onChange={(e) => setQtyPerPack(e.target.value)}>
@@ -85,24 +103,30 @@ const IngredientForm = () => {
         <UnitCombobox
           id="unit"
           value={unitValue}
-          onValueChange={setUnitValue}
+          onValueChange={(val) => {
+            setUnitValue(val);
+            setError(""); // clear error when user selects a value
+          }}
+
         />
 
+        {error && <p className="text-sm text-destructive mb-8">{error}</p>}
+        
         <Label htmlFor='unitCost' className='mb-2 font-bold'>
           Unit Cost
         </Label>
         <Input 
           className='mb-8' 
           type='text' id='unitCost' placeholder='Unit Cost'
-          disabled
-          value={unitCost}
+          readOnly
+          value={packagePrice && qtyPerPack !== 0 ? `₱${unitCost}` : 0}                   
           >
         </Input>
 
         <div className="flex gap-1 justify-end">
 
           <Button className='bg-gray-400 hover:bg-gray-500 cursor-pointer'>Clear All</Button>
-          <Button type='submit' className='cursor-pointer'>Save</Button>
+          <Button className='cursor-pointer'>Save</Button>
           
         </div>
         
