@@ -39,8 +39,18 @@ const IngredientForm = () => {
 
     }
 
+    clearAllFormFields();
     console.log(newIngredient);
 
+  }
+
+  const clearAllFormFields = () => {
+
+    setIngredientName('');
+    setPackagePrice(0);
+    setQtyPerPack(0);
+    setUnitValue('');
+    setUnitCost(0);
   }
 
   const calculateUnitCost = () => {
@@ -125,7 +135,8 @@ const IngredientForm = () => {
 
         <div className="flex gap-1 justify-end">
 
-          <Button className='bg-gray-400 hover:bg-gray-500 cursor-pointer'>Clear All</Button>
+          <Button className='bg-gray-400 hover:bg-gray-500 cursor-pointer'
+          onClick={clearAllFormFields}>Clear All</Button>
           <Button className='cursor-pointer'>Save</Button>
           
         </div>
