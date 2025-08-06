@@ -7,7 +7,6 @@ import {
   TableRow,
 } from "@/components/ui/table";
 
-import UnitCombobox from "./UnitCombobox";
 import EditButton from "./EditButton";
 import DeleteButton from "./DeleteButton";
 
