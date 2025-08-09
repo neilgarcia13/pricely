@@ -42,7 +42,7 @@ const IngredientsPage = () => {
         </CardHeader>
 
         <CardContent>
-          <IngredientsTable ingredients={ingredients} />
+          <IngredientsTable ingredients={ingredients} setIngredients={setIngredients} />
           <IngredientsTotalUnitCost ingredients={ingredients} />
         </CardContent>
       

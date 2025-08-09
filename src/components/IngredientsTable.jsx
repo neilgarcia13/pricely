@@ -7,10 +7,17 @@ import {
   TableRow,
 } from "@/components/ui/table";
 
-import EditButton from "./EditButton";
-import DeleteButton from "./DeleteButton";
+import { Button } from "@/components/ui/button";
 
-const IngredientsTable = ({ingredients}) => {
+
+const IngredientsTable = ({ingredients, setIngredients}) => {
+
+  const deleteIngredient = (id) => {
+
+    
+
+    setIngredients(ingredients.filter((ingredient) => ingredient.ingredientId !== id));
+  }
 
   return (
     <>
@@ -37,9 +44,16 @@ const IngredientsTable = ({ingredients}) => {
                 <TableCell className='text-center'>{ingredient.qtyPerPack}</TableCell>
                 <TableCell className='text-center'>{ingredient.unitValue}</TableCell>
                 <TableCell className='text-center'>{`₱${ingredient.unitCost}`}</TableCell>
-                <TableCell className='flex gap-1'> 
-                  <EditButton />
-                  <DeleteButton />  
+                <TableCell className='flex gap-1'>                 
+                  <Button 
+                    className='rounded cursor-pointer px-3'>
+                    Edit
+                  </Button>
+
+                  <Button 
+                    onClick={() => deleteIngredient(ingredient.ingredientId)}       className='bg-destructive rounded cursor-pointer px-3 hover:bg-amber-800'>
+                    Delete
+                  </Button>  
                 </TableCell>
               </TableRow>
               
