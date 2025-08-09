@@ -7,6 +7,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 
+import { toast } from "react-toastify";
 import { Button } from "@/components/ui/button";
 
 
@@ -14,9 +15,12 @@ const IngredientsTable = ({ingredients, setIngredients}) => {
 
   const deleteIngredient = (id) => {
 
-    
+    const confirm = window.confirm('Are you sure you want to delete this ingredient?');
+    if (!confirm) return;
 
     setIngredients(ingredients.filter((ingredient) => ingredient.ingredientId !== id));
+    toast.success('Ingredient deleted successfully.')
+
   }
 
   return (

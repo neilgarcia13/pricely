@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
+import { toast } from "react-toastify";
 
 import UnitCombobox from "./UnitCombobox";
 
@@ -45,6 +46,7 @@ const IngredientForm = ({setIngredients}) => {
 
 
     clearAllFormFields();
+    toast.success('Ingredient added successfully.');
 
   }
 
