@@ -24,7 +24,7 @@ const IngredientsPage = () => {
       <Card className='w-xl'>
 
         <CardHeader>
-          <CardTitle className='text-3xl'>Insert Ingredient</CardTitle>
+          <CardTitle className='text-3xl'>Insert/Edit Ingredient</CardTitle>
           <CardDescription className='text-[16px]'>Enter your ingredient details below.</CardDescription>
         </CardHeader>
 

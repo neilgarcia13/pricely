@@ -132,7 +132,7 @@ const IngredientForm = ({setIngredients}) => {
           className='mb-8' 
           type='text' id='unitCost' placeholder='Unit Cost'
           readOnly
-          value={packagePrice && qtyPerPack !== 0 ? `₱${unitCost}` : 0}                   
+          value={packagePrice && qtyPerPack !== 0 ? `₱${unitCost.toFixed(2)}` : 0}                   
           >
         </Input>
 
@@ -143,7 +143,7 @@ const IngredientForm = ({setIngredients}) => {
             Clear All
           </Button>
 
-          <Button className='cursor-pointer'>Add Ingredient</Button>
+          <Button className='cursor-pointer'>Add/Save Ingredient</Button>
           
         </div>
         
