@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 
 import UnitCombobox from "./UnitCombobox";
 
-const IngredientForm = () => {
+const IngredientForm = ({ingredients, setIngredients}) => {
 
   const [ingredientName, setIngredientName] = useState('');
   const [packagePrice, setPackagePrice] = useState(0);
@@ -16,31 +16,42 @@ const IngredientForm = () => {
 
   const [error, setError] = useState("");
 
+  const addIngredient = (newIngredient) => {
+    setIngredients((prev) => [...prev, newIngredient]);
+  };
+
   const submitForm = (e) => {
 
     e.preventDefault();
 
+    // Unit combobox validation
     if (!unitValue) {
       setError("Unit is required.");
       return;
     }
 
+    const newIngredient = {
+      ingredientId: crypto.randomUUID(),
+      ingredientName: ingredientName,
+      packagePrice: packagePrice,
+      qtyPerPack: qtyPerPack,
+      unitValue: unitValue,
+      unitCost: unitCost,
+    };
+
+    
+    addIngredient(newIngredient);
     setError('');
 
-    calculateUnitCost();
-
-    const newIngredient = {
-
-      ingredientName,
-      packagePrice,
-      qtyPerPack,
-      unitValue,
-      unitCost
-
-    }
 
     clearAllFormFields();
-    console.log(newIngredient);
+
+  }
+
+  const calculateUnitCost = () => {
+
+    const unitCost = packagePrice / qtyPerPack;
+    setUnitCost(unitCost);
 
   }
 
@@ -51,13 +62,6 @@ const IngredientForm = () => {
     setQtyPerPack(0);
     setUnitValue('');
     setUnitCost(0);
-  }
-
-  const calculateUnitCost = () => {
-
-    const unitCost = packagePrice / qtyPerPack;
-    setUnitCost(unitCost);
-
   }
 
   useEffect(() => {
@@ -100,7 +104,6 @@ const IngredientForm = () => {
           className='mb-8' 
           type='number' id='qtyPerPack' placeholder='Enter quantity per pack'
           min='1'
-          max='5'
           required
           value={qtyPerPack}
           onChange={(e) => setQtyPerPack(e.target.value)}>
@@ -137,7 +140,7 @@ const IngredientForm = () => {
 
           <Button className='bg-gray-400 hover:bg-gray-500 cursor-pointer'
           onClick={clearAllFormFields}>Clear All</Button>
-          <Button className='cursor-pointer'>Save</Button>
+          <Button className='cursor-pointer'>Add Ingredient</Button>
           
         </div>
         

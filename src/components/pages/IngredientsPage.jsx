@@ -1,3 +1,5 @@
+import { useState } from "react";
+
 import {
   Card,
   CardContent,
@@ -10,6 +12,9 @@ import IngredientsTable from "../IngredientsTable";
 import IngredientForm from "../IngredientForm";
 
 const IngredientsPage = () => {
+
+  const [ingredients, setIngredients] = useState([]);
+
   return (
 
     <div className="flex flex-row gap-5 w-full justify-center items-start mt-5 ml-5 mr-5">
@@ -22,7 +27,7 @@ const IngredientsPage = () => {
         </CardHeader>
 
         <CardContent>
-          <IngredientForm />
+          <IngredientForm ingredients={ingredients} setIngredients={setIngredients} />
         </CardContent>
       
       </Card>
@@ -35,7 +40,7 @@ const IngredientsPage = () => {
         </CardHeader>
 
         <CardContent>
-          <IngredientsTable />
+          <IngredientsTable ingredients={ingredients} />
         </CardContent>
       
       </Card>

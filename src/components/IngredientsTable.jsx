@@ -10,7 +10,7 @@ import {
 import EditButton from "./EditButton";
 import DeleteButton from "./DeleteButton";
 
-const IngredientsTable = () => {
+const IngredientsTable = ({ingredients}) => {
   return (
     <>
         <Table className='border-2'>
@@ -27,17 +27,23 @@ const IngredientsTable = () => {
           </TableHeader>
 
           <TableBody>
-            <TableRow>  
-              <TableCell className="font-semibold">MANACC</TableCell>
-              <TableCell className='text-center'>₱120.00</TableCell>
-              <TableCell className='text-center'>2</TableCell>
-              <TableCell className='text-center'>piece</TableCell>
-              <TableCell className='text-center'>₱0.180</TableCell>
-              <TableCell className='flex gap-1'> 
-                <EditButton />
-                <DeleteButton />  
-              </TableCell>
-            </TableRow>
+
+            {ingredients.map((ingredient) => (
+              
+              <TableRow key={ingredient.ingredientId}>  
+                <TableCell className="font-semibold">{ingredient.ingredientName}</TableCell>
+                <TableCell className='text-center'>{ingredient.packagePrice}</TableCell>
+                <TableCell className='text-center'>{ingredient.qtyPerPack}</TableCell>
+                <TableCell className='text-center'>{ingredient.unitValue}</TableCell>
+                <TableCell className='text-center'>{ingredient.unitCost}</TableCell>
+                <TableCell className='flex gap-1'> 
+                  <EditButton />
+                  <DeleteButton />  
+                </TableCell>
+              </TableRow>
+              
+            ))}
+
           </TableBody>
 
       </Table>

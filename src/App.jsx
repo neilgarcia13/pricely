@@ -4,12 +4,10 @@ import IngredientsTable from './components/IngredientsTable';
 import MainLayout from './layouts/MainLayout';
 import Sidebar from './components/Sidebar';
 import IngredientsPage from './components/pages/IngredientsPage';
-import { Button } from './components/ui/button';
 
 const App = () => {
 
   return (
-
     <div>
 
       <Navbar />
