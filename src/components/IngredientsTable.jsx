@@ -11,6 +11,7 @@ import EditButton from "./EditButton";
 import DeleteButton from "./DeleteButton";
 
 const IngredientsTable = ({ingredients}) => {
+
   return (
     <>
         <Table className='border-2'>
@@ -32,10 +33,10 @@ const IngredientsTable = ({ingredients}) => {
               
               <TableRow key={ingredient.ingredientId}>  
                 <TableCell className="font-semibold">{ingredient.ingredientName}</TableCell>
-                <TableCell className='text-center'>{ingredient.packagePrice}</TableCell>
+                <TableCell className='text-center'>{`₱${ingredient.packagePrice}`}</TableCell>
                 <TableCell className='text-center'>{ingredient.qtyPerPack}</TableCell>
                 <TableCell className='text-center'>{ingredient.unitValue}</TableCell>
-                <TableCell className='text-center'>{ingredient.unitCost}</TableCell>
+                <TableCell className='text-center'>{`₱${ingredient.unitCost}`}</TableCell>
                 <TableCell className='flex gap-1'> 
                   <EditButton />
                   <DeleteButton />  

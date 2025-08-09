@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 
 import UnitCombobox from "./UnitCombobox";
 
-const IngredientForm = ({ingredients, setIngredients}) => {
+const IngredientForm = ({setIngredients}) => {
 
   const [ingredientName, setIngredientName] = useState('');
   const [packagePrice, setPackagePrice] = useState(0);
@@ -139,7 +139,10 @@ const IngredientForm = ({ingredients, setIngredients}) => {
         <div className="flex gap-1 justify-end">
 
           <Button className='bg-gray-400 hover:bg-gray-500 cursor-pointer'
-          onClick={clearAllFormFields}>Clear All</Button>
+            onClick={clearAllFormFields}>
+            Clear All
+          </Button>
+
           <Button className='cursor-pointer'>Add Ingredient</Button>
           
         </div>

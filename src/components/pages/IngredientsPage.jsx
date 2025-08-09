@@ -10,10 +10,12 @@ import {
 
 import IngredientsTable from "../IngredientsTable";
 import IngredientForm from "../IngredientForm";
+import IngredientsTotalUnitCost from "../IngredientsTotalUnitCost";
 
 const IngredientsPage = () => {
 
   const [ingredients, setIngredients] = useState([]);
+  
 
   return (
 
@@ -41,6 +43,7 @@ const IngredientsPage = () => {
 
         <CardContent>
           <IngredientsTable ingredients={ingredients} />
+          <IngredientsTotalUnitCost ingredients={ingredients} />
         </CardContent>
       
       </Card>
