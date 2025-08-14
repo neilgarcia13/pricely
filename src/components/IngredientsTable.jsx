@@ -8,15 +8,17 @@ import {
 } from "@/components/ui/table";
 
 import { Button } from "@/components/ui/button";
+import { toast } from "react-toastify";
 
 
-const IngredientsTable = ({ingredients, setIngredients}) => {
+const IngredientsTable = ({ingredients, setIngredients, handleEditClick}) => {
 
   const deleteIngredient = (id) => {
-
-    
+    const confirm = window.confirm('Are you sure you want to delete this ingredient?');
+    if (!confirm) return;
 
     setIngredients(ingredients.filter((ingredient) => ingredient.ingredientId !== id));
+    toast.success('Ingredient deleted successfully.')
   }
 
   return (
@@ -43,15 +45,16 @@ const IngredientsTable = ({ingredients, setIngredients}) => {
                 <TableCell className='text-center'>{`₱${ingredient.packagePrice}`}</TableCell>
                 <TableCell className='text-center'>{ingredient.qtyPerPack}</TableCell>
                 <TableCell className='text-center'>{ingredient.unitValue}</TableCell>
-                <TableCell className='text-center'>{`₱${ingredient.unitCost}`}</TableCell>
+                <TableCell className='text-center'>{`₱${(ingredient.unitCost).toFixed(2)}`}</TableCell>
                 <TableCell className='flex gap-1'>                 
                   <Button 
-                    className='rounded cursor-pointer px-3'>
+                    className='rounded cursor-pointer px-3'
+                    onClick={() => handleEditClick(ingredient)}>
                     Edit
                   </Button>
 
                   <Button 
-                    onClick={() => deleteIngredient(ingredient.ingredientId)}       className='bg-destructive rounded cursor-pointer px-3 hover:bg-amber-800'>
+                    onClick={() => deleteIngredient(ingredient.ingredientId)}className='bg-destructive rounded cursor-pointer px-3 hover:bg-amber-800'>
                     Delete
                   </Button>  
                 </TableCell>

@@ -3,21 +3,35 @@ import { useEffect, useState } from "react";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
-
 import UnitCombobox from "./UnitCombobox";
 
-const IngredientForm = ({setIngredients}) => {
+import { toast } from "react-toastify";
 
-  const [ingredientName, setIngredientName] = useState('');
-  const [packagePrice, setPackagePrice] = useState(0);
-  const [qtyPerPack, setQtyPerPack] = useState(0);
-  const [unitValue, setUnitValue] = useState('');
-  const [unitCost, setUnitCost] = useState(0);
+const IngredientForm = ({
+  ingredients, setIngredients,
+  ingredientName, setIngredientName,
+  packagePrice, setPackagePrice,
+  qtyPerPack, setQtyPerPack,
+  unitValue, setUnitValue,
+  unitCost, setUnitCost,
+  mode, setMode }) => {
 
   const [error, setError] = useState("");
 
   const addIngredient = (newIngredient) => {
     setIngredients((prev) => [...prev, newIngredient]);
+  };
+
+  const updateIngredient = (updatedIngredient) => {
+
+    setIngredients(
+      ingredients.map((ingredient) =>
+        ingredient.id === updatedIngredient.id ? updatedIngredient : ingredient
+      )
+    );
+    
+    setMode('add');
+
   };
 
   const submitForm = (e) => {
@@ -39,13 +53,19 @@ const IngredientForm = ({setIngredients}) => {
       unitCost: unitCost,
     };
 
+    if (mode === "add") {
+      addIngredient(newIngredient);
+      toast.success('Ingredient added successfully.');
+    } else {
+      updateIngredient(newIngredient);
+      toast.success('Ingredient updated successfully.')
+    }
     
-    addIngredient(newIngredient);
     setError('');
 
 
     clearAllFormFields();
-
+    
   }
 
   const calculateUnitCost = () => {
@@ -136,14 +156,25 @@ const IngredientForm = ({setIngredients}) => {
           >
         </Input>
 
-        <div className="flex gap-1 justify-end">
+        <div className="flex justify-end">
 
-          <Button className='bg-gray-400 hover:bg-gray-500 cursor-pointer'
-            onClick={clearAllFormFields}>
-            Clear All
-          </Button>
+          {mode === "edit" && 
+            <Button className='text-black bg-primary-foreground cursor-pointer 
+              hover:bg-accent hover:text-accent-foreground border-2 mr-12' 
+              onClick={() => setMode('add')}>Cancel
+            </Button>
+          }
 
-          <Button className='cursor-pointer'>Add/Save Ingredient</Button>
+          <div className="flex justify-end gap-1">
+            <Button className='bg-gray-400 hover:bg-gray-500 cursor-pointer'
+              onClick={clearAllFormFields}>
+              Clear All
+            </Button>
+
+            <Button className='cursor-pointer'>
+              {mode === "add" ? "Add Ingredient" : "Save Changes"}
+            </Button>
+          </div>
           
         </div>
         

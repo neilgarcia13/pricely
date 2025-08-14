@@ -14,8 +14,26 @@ import IngredientsTotalUnitCost from "../IngredientsTotalUnitCost";
 
 const IngredientsPage = () => {
 
+  const [mode, setMode] = useState('add');
+
   const [ingredients, setIngredients] = useState([]);
-  
+  const [ingredientName, setIngredientName] = useState('');
+  const [packagePrice, setPackagePrice] = useState(0);
+  const [qtyPerPack, setQtyPerPack] = useState(0);
+  const [unitValue, setUnitValue] = useState('');
+  const [unitCost, setUnitCost] = useState(0);
+
+
+  const handleEditClick = (ingredient) => {
+
+    setIngredientName(ingredient.ingredientName);
+    setPackagePrice(ingredient.packagePrice);
+    setQtyPerPack(ingredient.qtyPerPack);
+    setUnitValue(ingredient.unitValue);
+    setUnitCost(ingredient.unitCost);
+    setMode('edit');
+
+  };
 
   return (
 
@@ -24,12 +42,28 @@ const IngredientsPage = () => {
       <Card className='w-xl'>
 
         <CardHeader>
-          <CardTitle className='text-3xl'>Insert/Edit Ingredient</CardTitle>
-          <CardDescription className='text-[16px]'>Enter your ingredient details below.</CardDescription>
+          <CardTitle className='text-3xl'>
+            {mode === 'add' ? 'Insert Ingredient' : 'Edit Ingredient'}
+          </CardTitle>
+          <CardDescription className='text-[16px]'>
+            {mode === 'add' ? 'Enter your ingredient details below.' : 'Edit your ingredient details below.'}
+          </CardDescription>
         </CardHeader>
 
         <CardContent>
-          <IngredientForm ingredients={ingredients} setIngredients={setIngredients} />
+
+          <IngredientForm 
+            ingredients={ingredients} 
+            setIngredients={setIngredients}
+            ingredientName={ingredientName} setIngredientName={setIngredientName}
+            packagePrice={packagePrice} setPackagePrice={setPackagePrice}
+            qtyPerPack={qtyPerPack} setQtyPerPack={setQtyPerPack}
+            unitValue={unitValue} setUnitValue={setUnitValue}
+            unitCost={unitCost} setUnitCost={setUnitCost}
+            mode={mode}
+            setMode={setMode} 
+          />
+
         </CardContent>
       
       </Card>
@@ -42,8 +76,16 @@ const IngredientsPage = () => {
         </CardHeader>
 
         <CardContent>
-          <IngredientsTable ingredients={ingredients} setIngredients={setIngredients} />
+
+          <IngredientsTable 
+            ingredients={ingredients} 
+            setIngredients={setIngredients}           
+            handleEditClick={handleEditClick}
+           
+          />
+          
           <IngredientsTotalUnitCost ingredients={ingredients} />
+
         </CardContent>
       
       </Card>
