@@ -53,15 +53,13 @@ const IngredientsPage = () => {
         <CardContent>
 
           <IngredientForm 
-            ingredients={ingredients} 
-            setIngredients={setIngredients}
+            ingredients={ingredients} setIngredients={setIngredients}
             ingredientName={ingredientName} setIngredientName={setIngredientName}
             packagePrice={packagePrice} setPackagePrice={setPackagePrice}
             qtyPerPack={qtyPerPack} setQtyPerPack={setQtyPerPack}
             unitValue={unitValue} setUnitValue={setUnitValue}
             unitCost={unitCost} setUnitCost={setUnitCost}
-            mode={mode}
-            setMode={setMode} 
+            mode={mode} setMode={setMode} 
           />
 
         </CardContent>
@@ -78,10 +76,8 @@ const IngredientsPage = () => {
         <CardContent>
 
           <IngredientsTable 
-            ingredients={ingredients} 
-            setIngredients={setIngredients}           
-            handleEditClick={handleEditClick}
-           
+            ingredients={ingredients} setIngredients={setIngredients}           
+            handleEditClick={handleEditClick}           
           />
           
           <IngredientsTotalUnitCost ingredients={ingredients} />
