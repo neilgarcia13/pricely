@@ -11,6 +11,7 @@ import {
 import IngredientsTable from "../IngredientsTable";
 import PricingIngredientForm from "../PricingIngredientForm";
 import IngredientsTotalUnitCost from "../IngredientsTotalUnitCost";
+import PricingIngredientsTable from "../PricingIngredientsTable";
 
 const PricingIngredientsPage = (
   { ingredients, setIngredients,
@@ -68,13 +69,13 @@ const PricingIngredientsPage = (
       <Card className='w-full'>
 
         <CardHeader>
-          <CardTitle className='text-3xl'>Ingredients Table</CardTitle>
-          <CardDescription className='text-[16px]'>See all of your ingredients info here.</CardDescription>
+          <CardTitle className='text-3xl'>Priced Ingredients Table</CardTitle>
+          <CardDescription className='text-[16px]'>See all of your priced ingredients info here.</CardDescription>
         </CardHeader>
 
         <CardContent>
 
-          <IngredientsTable 
+          <PricingIngredientsTable 
             ingredients={ingredients} setIngredients={setIngredients}           
             handleEditClick={handleEditClick}           
           />

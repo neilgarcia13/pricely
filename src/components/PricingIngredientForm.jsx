@@ -40,7 +40,7 @@ const PricingIngredientForm = ({
 
     // Unit combobox validation
     if (!unitValue) {
-      setError("Unit is required.");
+      setError("Ingredient is required.");
       return;
     }
 
@@ -141,7 +141,7 @@ const PricingIngredientForm = ({
           className='mb-8' 
           type='text' id='unitCost' placeholder='Select an ingredient first'
           readOnly
-          value={qtyNeeded !== 0 ? `₱${unitCost.toFixed(2)}` : ''}
+          value={qtyNeeded === 0 ? '' : `₱${unitCost.toFixed(2)}`}
           onChange={(e) => setUnitCost(e.target.value)}>
         </Input>
 
