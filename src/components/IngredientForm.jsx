@@ -50,7 +50,7 @@ const IngredientForm = ({
       packagePrice: packagePrice,
       qtyPerPack: qtyPerPack,
       unitValue: unitValue,
-      unitCost: unitCost,
+      unitCost: unitCost
     };
 
     if (mode === "add") {

@@ -12,18 +12,17 @@ import IngredientsTable from "../IngredientsTable";
 import IngredientForm from "../IngredientForm";
 import IngredientsTotalUnitCost from "../IngredientsTotalUnitCost";
 
-const IngredientsPage = () => {
+const IngredientsPage = ({ 
+    ingredients, setIngredients,
+    ingredientName, setIngredientName,
+    unitValue, setUnitValue,
+    unitCost, setUnitCost
+  }) => {
 
-  const [mode, setMode] = useState('add');
-
-  const [ingredients, setIngredients] = useState([]);
-  const [ingredientName, setIngredientName] = useState('');
+  const [mode, setMode] = useState('add');  
   const [packagePrice, setPackagePrice] = useState(0);
   const [qtyPerPack, setQtyPerPack] = useState(0);
-  const [unitValue, setUnitValue] = useState('');
-  const [unitCost, setUnitCost] = useState(0);
-
-
+  
   const handleEditClick = (ingredient) => {
 
     setIngredientName(ingredient.ingredientName);

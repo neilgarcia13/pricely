@@ -13,8 +13,7 @@ import OtherSuppliesForm from "../OtherSuppliesForm";
 import OtherSuppliesTotalUnitCost from "../OtherSuppliesTotalUnitCost";
 
 const IngredientsPage = () => {
-
-
+  
   const [mode, setMode] = useState('add');
 
   const [supplies, setSupplies] = useState([]);
