@@ -12,8 +12,8 @@ const OtherSuppliesForm = ({
   supplyName, setSupplyName,
   packagePrice, setPackagePrice,
   qtyPerPack, setQtyPerPack,
-  unitValue, setUnitValue,
-  unitCost, setUnitCost,
+  supplyUnitValue, setSupplyUnitValue,
+  supplyUnitCost, setSupplyUnitCost,
   mode, setMode }) => {
 
   const [error, setError] = useState("");
@@ -39,7 +39,7 @@ const OtherSuppliesForm = ({
     e.preventDefault();
 
     // Unit combobox validation
-    if (!unitValue) {
+    if (!supplyUnitValue) {
       setError("Unit is required.");
       return;
     }
@@ -49,8 +49,8 @@ const OtherSuppliesForm = ({
       supplyName: supplyName,
       packagePrice: packagePrice,
       qtyPerPack: qtyPerPack,
-      unitValue: unitValue,
-      unitCost: unitCost,
+      supplyUnitValue: supplyUnitValue,
+      supplyUnitCost: supplyUnitCost,
     };
 
     if (mode === "add") {
@@ -71,7 +71,7 @@ const OtherSuppliesForm = ({
   const calculateUnitCost = () => {
 
     const unitCost = packagePrice / qtyPerPack;
-    setUnitCost(unitCost);
+    setSupplyUnitCost(unitCost);
 
   }
 
@@ -80,8 +80,8 @@ const OtherSuppliesForm = ({
     setSupplyName('');
     setPackagePrice(0);
     setQtyPerPack(0);
-    setUnitValue('');
-    setUnitCost(0);
+    setSupplyUnitValue('');
+    setSupplyUnitCost(0);
   }
 
   useEffect(() => {
@@ -135,9 +135,9 @@ const OtherSuppliesForm = ({
         
         <UnitCombobox
           id="unit"
-          value={unitValue}
+          value={supplyUnitValue}
           onValueChange={(val) => {
-            setUnitValue(val);
+            setSupplyUnitValue(val);
             setError(""); // clear error when user selects a value
           }}
 
@@ -152,7 +152,7 @@ const OtherSuppliesForm = ({
           className='mb-8' 
           type='text' id='unitCost' placeholder='Unit Cost'
           readOnly
-          value={packagePrice && qtyPerPack !== 0 ? `₱${unitCost.toFixed(2)}` : 0}                   
+          value={packagePrice && qtyPerPack !== 0 ? `₱${supplyUnitCost.toFixed(2)}` : 0}                   
           >
         </Input>
 

@@ -11,25 +11,24 @@ import {
 import OtherSuppliesTable from "../OtherSuppliesTable";
 import OtherSuppliesForm from "../OtherSuppliesForm";
 
-const OtherSuppliesPage = () => {
+const OtherSuppliesPage = ({
+  supplies, setSupplies,
+  supplyName, setSupplyName,
+  supplyUnitValue, setSupplyUnitValue,
+  supplyUnitCost, setSupplyUnitCost
+}) => {
   
   const [mode, setMode] = useState('add');
-
-  const [supplies, setSupplies] = useState([]);
-  const [supplyName, setSupplyName] = useState('');
   const [packagePrice, setPackagePrice] = useState(0);
   const [qtyPerPack, setQtyPerPack] = useState(0);
-  const [unitValue, setUnitValue] = useState('');
-  const [unitCost, setUnitCost] = useState(0);
-
-
+  
   const handleEditClick = (supply) => {
 
     setSupplyName(supply.supplyName);
     setPackagePrice(supply.packagePrice);
     setQtyPerPack(supply.qtyPerPack);
-    setUnitValue(supply.unitValue);
-    setUnitCost(supply.unitCost);
+    setSupplyUnitValue(supply.supplyUnitValue);
+    setSupplyUnitCost(supply.supplyUnitCost);
     setMode('edit');
 
   };
@@ -56,8 +55,8 @@ const OtherSuppliesPage = () => {
             supplyName={supplyName} setSupplyName={setSupplyName}
             packagePrice={packagePrice} setPackagePrice={setPackagePrice}
             qtyPerPack={qtyPerPack} setQtyPerPack={setQtyPerPack}
-            unitValue={unitValue} setUnitValue={setUnitValue}
-            unitCost={unitCost} setUnitCost={setUnitCost}
+            supplyUnitValue={supplyUnitValue} setSupplyUnitValue={setSupplyUnitValue}
+            supplyUnitCost={supplyUnitCost} setSupplyUnitCost={setSupplyUnitCost}
             mode={mode} setMode={setMode} 
           />
 

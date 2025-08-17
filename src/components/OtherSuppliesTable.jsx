@@ -43,8 +43,8 @@ const OtherSuppliesTable = ({supplies, setSupplies, handleEditClick}) => {
               <TableCell className="font-semibold">{supply.supplyName}</TableCell>
               <TableCell className='text-center'>{`₱${supply.packagePrice}`}</TableCell>
               <TableCell className='text-center'>{supply.qtyPerPack}</TableCell>
-              <TableCell className='text-center'>{supply.unitValue}</TableCell>
-              <TableCell className='text-center'>{`₱${(supply.unitCost).toFixed(2)}`}</TableCell>
+              <TableCell className='text-center'>{supply.supplyUnitValue}</TableCell>
+              <TableCell className='text-center'>{`₱${(supply.supplyUnitCost).toFixed(2)}`}</TableCell>
               <TableCell className='flex gap-1'>                 
                 <Button 
                   className='rounded cursor-pointer px-3'
