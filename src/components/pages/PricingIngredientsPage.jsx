@@ -10,27 +10,28 @@ import {
 
 import IngredientsTable from "../IngredientsTable";
 import PricingIngredientForm from "../PricingIngredientForm";
-import IngredientsTotalUnitCost from "../IngredientsTotalUnitCost";
+import PricedIngredientsTotalUnitCost from "../PricedIngredientsTotalCost";
 import PricingIngredientsTable from "../PricingIngredientsTable";
 
-const PricingIngredientsPage = (
-  { ingredients, setIngredients,
-    ingredientName, setIngredientName,
-    unitValue, setUnitValue,
-    unitCost, setUnitCost
-  }) => {
+const PricingIngredientsPage = ({ingredients, setIngredients, ingredientName, setIngredientName}) => {
 
   const [mode, setMode] = useState('add');
+
+  const [pricedIngredients, setPricedIngredients] = useState([]); 
+  
+  const [pricedIngredientName, setPricedIngredientName] = useState('');
   const [qtyNeeded, setQtyNeeded] = useState(0);
+  const [unitValue, setUnitValue] = useState('');
+  const [unitCost, setUnitCost] = useState(0);
   const [cost, setCost] = useState(0);
 
   const handleEditClick = (ingredient) => {
 
-    setIngredientName(ingredient.ingredientName);
-    setPackagePrice(ingredient.packagePrice);
-    setQtyPerPack(ingredient.qtyPerPack);
+    setPricedIngredientName(ingredient.pricedIngredientName);
+    setQtyNeeded(ingredient.qtyNeeded);
     setUnitValue(ingredient.unitValue);
     setUnitCost(ingredient.unitCost);
+    setCost(ingredient.cost);
     setMode('edit');
 
   };
@@ -52,9 +53,11 @@ const PricingIngredientsPage = (
 
         <CardContent>
 
-          <PricingIngredientForm 
-            ingredients={ingredients} setIngredients={setIngredients}
+          <PricingIngredientForm
+            ingredients={ingredients} setIngredients={setIngredients} 
+            pricedIngredients={pricedIngredients} setPricedIngredients={setPricedIngredients}
             ingredientName={ingredientName} setIngredientName={setIngredientName}
+            pricedIngredientName={pricedIngredientName} setPricedIngredientName={setPricedIngredientName}
             qtyNeeded={qtyNeeded} setQtyNeeded={setQtyNeeded}
             unitValue={unitValue} setUnitValue={setUnitValue}
             unitCost={unitCost} setUnitCost={setUnitCost}
@@ -76,11 +79,11 @@ const PricingIngredientsPage = (
         <CardContent>
 
           <PricingIngredientsTable 
-            ingredients={ingredients} setIngredients={setIngredients}           
-            handleEditClick={handleEditClick}           
+            pricedIngredients={pricedIngredients} setPricedIngredients={setPricedIngredients}
+            handleEditClick={handleEditClick}              
           />
           
-          <IngredientsTotalUnitCost ingredients={ingredients} />
+          <PricedIngredientsTotalUnitCost pricedIngredients={pricedIngredients} />
 
         </CardContent>
       

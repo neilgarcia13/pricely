@@ -10,23 +10,25 @@ import IngredientsCombobox from "./IngredientsCombobox";
 const PricingIngredientForm = ({
   ingredients, setIngredients,
   ingredientName, setIngredientName,
+  pricedIngredients, setPricedIngredients,
+  pricedIngredientName, setPricedIngredientName,
   qtyNeeded, setQtyNeeded,
   unitValue, setUnitValue,
   unitCost, setUnitCost,
-  cost, setCost,  
-  mode, setMode }) => {
+  cost, setCost,
+  mode, setMode, }) => {
 
   const [error, setError] = useState("");
 
   const addIngredient = (newIngredient) => {
-    setIngredients((prev) => [...prev, newIngredient]);
+    setPricedIngredients((prev) => [...prev, newIngredient]);
   };
 
   const updateIngredient = (updatedIngredient) => {
 
-    setIngredients(
-      ingredients.map((ingredient) =>
-        ingredient.id === updatedIngredient.id ? updatedIngredient : ingredient
+    setPricedIngredients(
+      pricedIngredients.map((pricedIngredient) =>
+        pricedIngredient.id === updatedIngredient.id ? updatedIngredient : pricedIngredient
       )
     );
     
@@ -39,18 +41,18 @@ const PricingIngredientForm = ({
     e.preventDefault();
 
     // Unit combobox validation
-    if (!unitValue) {
+    if (!pricedIngredientName) {
       setError("Ingredient is required.");
       return;
     }
 
     const newIngredient = {
-      ingredientId: crypto.randomUUID(),
-      unitCost: unitCost,
-      packagePrice: packagePrice,
-      qtyPerPack: qtyPerPack,
+      pricedIngredientId: crypto.randomUUID(),
+      pricedIngredientName: pricedIngredientName,
+      qtyNeeded: qtyNeeded,
       unitValue: unitValue,
       unitCost: unitCost,
+      cost: cost
     };
 
     if (mode === "add") {
@@ -62,8 +64,6 @@ const PricingIngredientForm = ({
     }
     
     setError('');
-
-
     clearAllFormFields();
     
   }
@@ -77,11 +77,12 @@ const PricingIngredientForm = ({
 
   const clearAllFormFields = () => {
 
-    setUnitCost('');
-    setPackagePrice(0);
-    setQtyPerPack(0);
+    setPricedIngredientName('');
+    setQtyNeeded('')
     setUnitValue('');
     setUnitCost(0);
+    setCost(0);
+    
   }
 
   useEffect(() => {
@@ -101,9 +102,9 @@ const PricingIngredientForm = ({
         <IngredientsCombobox
           id="ingredient"
           ingredients={ingredients}
-          value={ingredientName}
+          value={pricedIngredientName}
           onValueChange={(val) => {
-            setIngredientName(val);
+            setPricedIngredientName(val);
             setError(""); // clear error when user selects a value
           }}
           unitValue={unitValue} setUnitValue={setUnitValue}
@@ -139,9 +140,9 @@ const PricingIngredientForm = ({
         
         <Input 
           className='mb-8' 
-          type='text' id='unitCost' placeholder='Select an ingredient first'
+          type='text' id='unitCost'
           readOnly
-          value={qtyNeeded === 0 ? '' : `₱${unitCost.toFixed(2)}`}
+          value={qtyNeeded === 0 ? 0 : `₱${unitCost.toFixed(2)}`}
           onChange={(e) => setUnitCost(e.target.value)}>
         </Input>
 
@@ -163,7 +164,8 @@ const PricingIngredientForm = ({
           {mode === "edit" && 
             <Button className='text-black bg-primary-foreground cursor-pointer 
               hover:bg-accent hover:text-accent-foreground border-2 mr-12' 
-              onClick={() => setMode('add')}>Cancel
+              onClick={setMode('add')}>
+              Cancel
             </Button>
           }
 

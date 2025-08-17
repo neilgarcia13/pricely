@@ -10,14 +10,15 @@ import {
 import { Button } from "@/components/ui/button";
 import { toast } from "react-toastify";
 
-const PricingIngredientsTable = ({ingredients, setIngredients, handleEditClick}) => {
+const PricingIngredientsTable = ({ 
+  pricedIngredients, setPricedIngredients, handleEditClick }) => {
 
   const deleteIngredient = (id) => {
     const confirm = window.confirm('Are you sure you want to delete this ingredient?');
     if (!confirm) return;
 
-    setIngredients(ingredients.filter((ingredient) => ingredient.ingredientId !== id));
-    toast.success('Ingredient deleted successfully.')
+    setPricedIngredients(pricedIngredients.filter((pricedIngredient) => pricedIngredient.pricedIngredientId !== id));
+    toast.success('Ingredient deleted successfully.');
   }
 
 
@@ -38,23 +39,23 @@ const PricingIngredientsTable = ({ingredients, setIngredients, handleEditClick})
 
         <TableBody>
 
-          {ingredients.map((ingredient) => (
+          {pricedIngredients.map((pricedIngredient) => (
             
-            <TableRow key={ingredient.ingredientId}>  
-              <TableCell className="font-semibold">{ingredient.ingredientName}</TableCell>
-              <TableCell className='text-center'>{ingredient.qtyNeeded}</TableCell>
-              <TableCell className='text-center'>{ingredient.unitValue}</TableCell>
-              <TableCell className='text-center'></TableCell>
-              <TableCell className='text-center'></TableCell>
+            <TableRow key={pricedIngredient.pricedIngredientId}>  
+              <TableCell className="font-semibold">{pricedIngredient.pricedIngredientName}</TableCell>
+              <TableCell className='text-center'>{pricedIngredient.qtyNeeded}</TableCell>
+              <TableCell className='text-center'>{pricedIngredient.unitValue}</TableCell>
+              <TableCell className='text-center'>{`₱${(pricedIngredient.unitCost).toFixed(2)}`}</TableCell>
+              <TableCell className='text-center'>{`₱${(pricedIngredient.cost).toFixed(2)}`}</TableCell>
               <TableCell className='flex gap-1'>                 
                 <Button 
                   className='rounded cursor-pointer px-3'
-                  onClick={() => handleEditClick(ingredient)}>
+                  onClick={() => handleEditClick(pricedIngredient)}>
                   Edit
                 </Button>
 
                 <Button 
-                  onClick={() => deleteIngredient(ingredient.ingredientId)}className='bg-destructive rounded cursor-pointer px-3 hover:bg-amber-800'>
+                  onClick={() => deleteIngredient(pricedIngredient.pricedIngredientId)}className='bg-destructive rounded cursor-pointer px-3 hover:bg-amber-800'>
                   Delete
                 </Button>  
               </TableCell>
