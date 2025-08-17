@@ -11,7 +11,7 @@ import {
 import OtherSuppliesTable from "../OtherSuppliesTable";
 import OtherSuppliesForm from "../OtherSuppliesForm";
 
-const IngredientsPage = () => {
+const OtherSuppliesPage = () => {
   
   const [mode, setMode] = useState('add');
 
@@ -79,6 +79,10 @@ const IngredientsPage = () => {
             handleEditClick={handleEditClick}           
           />
 
+          {(!supplies || supplies.length === 0) &&
+            <p className="text-sm text-primary mt-5">No supplies yet.</p>
+          }
+
         </CardContent>
       
       </Card>
@@ -88,4 +92,4 @@ const IngredientsPage = () => {
   )
 }
 
-export default IngredientsPage
+export default OtherSuppliesPage;

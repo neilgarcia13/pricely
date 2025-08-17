@@ -78,6 +78,10 @@ const IngredientsPage = ({
             handleEditClick={handleEditClick}           
           />
 
+          {(!ingredients || ingredients.length === 0) &&
+            <p className="text-sm text-primary mt-5">No ingredients yet.</p>
+          }
+
         </CardContent>
       
       </Card>

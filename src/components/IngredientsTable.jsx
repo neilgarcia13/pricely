@@ -65,6 +65,7 @@ const IngredientsTable = ({ingredients, setIngredients, handleEditClick}) => {
         </TableBody>
 
       </Table>
+      
     </>
   )
 }

@@ -82,6 +82,10 @@ const PricingIngredientsPage = ({
             handleEditClick={handleEditClick}              
           />
           
+          {(!pricedIngredients || pricedIngredients.length === 0) &&
+            <p className="text-sm text-primary mt-5">No priced ingredients yet.</p>
+          }
+
           <PricedIngredientsTotalUnitCost pricedIngredients={pricedIngredients} />
 
         </CardContent>
