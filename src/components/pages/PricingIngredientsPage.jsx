@@ -8,17 +8,17 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 
-import IngredientsTable from "../IngredientsTable";
 import PricingIngredientForm from "../PricingIngredientForm";
 import PricedIngredientsTotalUnitCost from "../PricedIngredientsTotalCost";
 import PricingIngredientsTable from "../PricingIngredientsTable";
 
-const PricingIngredientsPage = ({ingredients, setIngredients, ingredientName, setIngredientName}) => {
+const PricingIngredientsPage = ({ 
+  ingredients, setIngredients, 
+  ingredientName, setIngredientName }) => {
 
   const [mode, setMode] = useState('add');
 
-  const [pricedIngredients, setPricedIngredients] = useState([]); 
-  
+  const [pricedIngredients, setPricedIngredients] = useState([]);   
   const [pricedIngredientName, setPricedIngredientName] = useState('');
   const [qtyNeeded, setQtyNeeded] = useState(0);
   const [unitValue, setUnitValue] = useState('');
@@ -54,9 +54,8 @@ const PricingIngredientsPage = ({ingredients, setIngredients, ingredientName, se
         <CardContent>
 
           <PricingIngredientForm
-            ingredients={ingredients} setIngredients={setIngredients} 
+            ingredients={ingredients} 
             pricedIngredients={pricedIngredients} setPricedIngredients={setPricedIngredients}
-            ingredientName={ingredientName} setIngredientName={setIngredientName}
             pricedIngredientName={pricedIngredientName} setPricedIngredientName={setPricedIngredientName}
             qtyNeeded={qtyNeeded} setQtyNeeded={setQtyNeeded}
             unitValue={unitValue} setUnitValue={setUnitValue}

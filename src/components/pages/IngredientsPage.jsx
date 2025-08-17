@@ -10,7 +10,6 @@ import {
 
 import IngredientsTable from "../IngredientsTable";
 import IngredientForm from "../IngredientForm";
-import IngredientsTotalUnitCost from "../IngredientsTotalUnitCost";
 
 const IngredientsPage = ({ 
     ingredients, setIngredients,
@@ -78,8 +77,6 @@ const IngredientsPage = ({
             ingredients={ingredients} setIngredients={setIngredients}           
             handleEditClick={handleEditClick}           
           />
-          
-          <IngredientsTotalUnitCost ingredients={ingredients} />
 
         </CardContent>
       

@@ -8,8 +8,7 @@ import { toast } from "react-toastify";
 import IngredientsCombobox from "./IngredientsCombobox";
 
 const PricingIngredientForm = ({
-  ingredients, setIngredients,
-  ingredientName, setIngredientName,
+  ingredients,
   pricedIngredients, setPricedIngredients,
   pricedIngredientName, setPricedIngredientName,
   qtyNeeded, setQtyNeeded,
@@ -111,6 +110,8 @@ const PricingIngredientForm = ({
           unitCost={unitCost} setUnitCost={setUnitCost}
         />
 
+        {error && <p className="text-sm text-destructive mb-8">{error}</p>}
+
         <Label htmlFor='qtyNeeded' className='mb-2 font-bold'>
           Quantity Needed
         </Label>
@@ -145,8 +146,6 @@ const PricingIngredientForm = ({
           value={qtyNeeded === 0 ? 0 : `₱${unitCost.toFixed(2)}`}
           onChange={(e) => setUnitCost(e.target.value)}>
         </Input>
-
-        {error && <p className="text-sm text-destructive mb-8">{error}</p>}
         
         <Label htmlFor='cost' className='mb-2 font-bold'>
           Cost

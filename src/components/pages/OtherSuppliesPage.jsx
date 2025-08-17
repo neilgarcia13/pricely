@@ -10,7 +10,6 @@ import {
 
 import OtherSuppliesTable from "../OtherSuppliesTable";
 import OtherSuppliesForm from "../OtherSuppliesForm";
-import OtherSuppliesTotalUnitCost from "../OtherSuppliesTotalUnitCost";
 
 const IngredientsPage = () => {
   
@@ -79,8 +78,6 @@ const IngredientsPage = () => {
             supplies={supplies} setSupplies={setSupplies}           
             handleEditClick={handleEditClick}           
           />
-          
-          <OtherSuppliesTotalUnitCost supplies={supplies} />
 
         </CardContent>
       
