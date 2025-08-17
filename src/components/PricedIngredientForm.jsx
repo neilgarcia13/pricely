@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { toast } from "react-toastify";
 import IngredientsCombobox from "./IngredientsCombobox";
 
-const PricingIngredientForm = ({
+const PricedIngredientForm = ({
   ingredients,
   pricedIngredients, setPricedIngredients,
   pricedIngredientName, setPricedIngredientName,
@@ -106,8 +106,7 @@ const PricingIngredientForm = ({
             setPricedIngredientName(val);
             setError(""); // clear error when user selects a value
           }}
-          unitValue={unitValue} setUnitValue={setUnitValue}
-          unitCost={unitCost} setUnitCost={setUnitCost}
+          setUnitValue={setUnitValue} setUnitCost={setUnitCost}
         />
 
         {error && <p className="text-sm text-destructive mb-8">{error}</p>}
@@ -143,8 +142,7 @@ const PricingIngredientForm = ({
           className='mb-8' 
           type='text' id='unitCost'
           readOnly
-          value={qtyNeeded === 0 ? 0 : `₱${unitCost.toFixed(2)}`}
-          onChange={(e) => setUnitCost(e.target.value)}>
+          value={qtyNeeded === 0 ? 0 : `₱${unitCost.toFixed(2)}`}>
         </Input>
         
         <Label htmlFor='cost' className='mb-2 font-bold'>
@@ -186,4 +184,4 @@ const PricingIngredientForm = ({
   )
 }
 
-export default PricingIngredientForm;
+export default PricedIngredientForm;

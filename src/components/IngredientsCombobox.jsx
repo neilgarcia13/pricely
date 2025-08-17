@@ -19,8 +19,10 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover";
 
-const IngredientsCombobox = ({ingredients, value, onValueChange, unitValue, setUnitValue,
-  unitCost, setUnitCost}) => {
+const IngredientsCombobox = ({
+  ingredients, 
+  value, onValueChange, 
+  setUnitValue,setUnitCost }) => {
 
   const [open, setOpen] = useState(false);
 
@@ -59,8 +61,8 @@ const IngredientsCombobox = ({ingredients, value, onValueChange, unitValue, setU
                   onSelect={(selectedValue) => {
                     onValueChange(selectedValue);
                     setOpen(false);
-                    setUnitValue(ingredient.unitValue);
-                    setUnitCost(ingredient.unitCost);
+                    setUnitValue(ingredient.ingredientUnitValue);
+                    setUnitCost(ingredient.ingredientUnitCost);
                   }}
                 >
                   {ingredient.ingredientName}

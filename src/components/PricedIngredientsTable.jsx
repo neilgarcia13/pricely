@@ -10,7 +10,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { toast } from "react-toastify";
 
-const PricingIngredientsTable = ({ 
+const PricedIngredientsTable = ({ 
   pricedIngredients, setPricedIngredients, handleEditClick }) => {
 
   const deleteIngredient = (id) => {
@@ -70,4 +70,4 @@ const PricingIngredientsTable = ({
   )
 }
 
-export default PricingIngredientsTable;
+export default PricedIngredientsTable;

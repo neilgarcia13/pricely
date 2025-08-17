@@ -51,11 +51,8 @@ const App = () => {
             supplyUnitCost={supplyUnitCost} setSupplyUnitCost={setSupplyUnitCost}
           />
       </div>
-      
 
-      <div className='flex'>
-          <PricingPage ingredients={ingredients} />
-      </div>
+      <PricingPage ingredients={ingredients} supplies={supplies} />
 
       <ToastContainer />
       
