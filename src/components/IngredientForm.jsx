@@ -12,8 +12,8 @@ const IngredientForm = ({
   ingredientName, setIngredientName,
   packagePrice, setPackagePrice,
   qtyPerPack, setQtyPerPack,
-  unitValue, setUnitValue,
-  unitCost, setUnitCost,
+  ingredientUnitValue, setIngredientUnitValue,
+  ingredientUnitCost, setIngredientUnitCost,
   mode, setMode }) => {
 
   const [error, setError] = useState("");
@@ -39,7 +39,7 @@ const IngredientForm = ({
     e.preventDefault();
 
     // Unit combobox validation
-    if (!unitValue) {
+    if (!ingredientUnitValue) {
       setError("Unit is required.");
       return;
     }
@@ -49,8 +49,8 @@ const IngredientForm = ({
       ingredientName: ingredientName,
       packagePrice: packagePrice,
       qtyPerPack: qtyPerPack,
-      unitValue: unitValue,
-      unitCost: unitCost
+      ingredientUnitValue: ingredientUnitValue,
+      ingredientUnitCost: ingredientUnitCost
     };
 
     if (mode === "add") {
@@ -63,7 +63,6 @@ const IngredientForm = ({
     
     setError('');
 
-
     clearAllFormFields();
     
   }
@@ -71,7 +70,7 @@ const IngredientForm = ({
   const calculateUnitCost = () => {
 
     const unitCost = packagePrice / qtyPerPack;
-    setUnitCost(unitCost);
+    setIngredientUnitCost(unitCost);
 
   }
 
@@ -80,8 +79,8 @@ const IngredientForm = ({
     setIngredientName('');
     setPackagePrice(0);
     setQtyPerPack(0);
-    setUnitValue('');
-    setUnitCost(0);
+    setIngredientUnitValue('');
+    setIngredientUnitCost(0);
   }
 
   useEffect(() => {
@@ -135,9 +134,9 @@ const IngredientForm = ({
         
         <UnitCombobox
           id="unit"
-          value={unitValue}
+          value={ingredientUnitValue}
           onValueChange={(val) => {
-            setUnitValue(val);
+            setIngredientUnitValue(val);
             setError(""); // clear error when user selects a value
           }}
 
@@ -152,7 +151,7 @@ const IngredientForm = ({
           className='mb-8' 
           type='text' id='unitCost' placeholder='Unit Cost'
           readOnly
-          value={packagePrice && qtyPerPack !== 0 ? `₱${unitCost.toFixed(2)}` : 0}                   
+          value={packagePrice && qtyPerPack !== 0 ? `₱${ingredientUnitCost.toFixed(2)}` : 0}                   
           >
         </Input>
 

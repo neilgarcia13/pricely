@@ -8,7 +8,6 @@ import UnitCombobox from "./UnitCombobox";
 import { toast } from "react-toastify";
 
 const OtherSuppliesForm = ({
-
   supplies, setSupplies,
   supplyName, setSupplyName,
   packagePrice, setPackagePrice,

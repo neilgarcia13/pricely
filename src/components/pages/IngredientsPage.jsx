@@ -14,8 +14,8 @@ import IngredientForm from "../IngredientForm";
 const IngredientsPage = ({ 
     ingredients, setIngredients,
     ingredientName, setIngredientName,
-    unitValue, setUnitValue,
-    unitCost, setUnitCost
+    ingredientUnitValue, setIngredientUnitValue,
+    ingredientUnitCost, setIngredientUnitCost
   }) => {
 
   const [mode, setMode] = useState('add');  
@@ -27,8 +27,8 @@ const IngredientsPage = ({
     setIngredientName(ingredient.ingredientName);
     setPackagePrice(ingredient.packagePrice);
     setQtyPerPack(ingredient.qtyPerPack);
-    setUnitValue(ingredient.unitValue);
-    setUnitCost(ingredient.unitCost);
+    setIngredientUnitValue(ingredient.ingredientUnitValue);
+    setIngredientUnitCost(ingredient.ingredientUnitCost);
     setMode('edit');
 
   };
@@ -55,8 +55,8 @@ const IngredientsPage = ({
             ingredientName={ingredientName} setIngredientName={setIngredientName}
             packagePrice={packagePrice} setPackagePrice={setPackagePrice}
             qtyPerPack={qtyPerPack} setQtyPerPack={setQtyPerPack}
-            unitValue={unitValue} setUnitValue={setUnitValue}
-            unitCost={unitCost} setUnitCost={setUnitCost}
+            ingredientUnitValue={ingredientUnitValue} setIngredientUnitValue={setIngredientUnitValue}
+            ingredientUnitCost={ingredientUnitCost} setIngredientUnitCost={setIngredientUnitCost}
             mode={mode} setMode={setMode} 
           />
 

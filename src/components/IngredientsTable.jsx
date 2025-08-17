@@ -44,8 +44,8 @@ const IngredientsTable = ({ingredients, setIngredients, handleEditClick}) => {
               <TableCell className="font-semibold">{ingredient.ingredientName}</TableCell>
               <TableCell className='text-center'>{`₱${ingredient.packagePrice}`}</TableCell>
               <TableCell className='text-center'>{ingredient.qtyPerPack}</TableCell>
-              <TableCell className='text-center'>{ingredient.unitValue}</TableCell>
-              <TableCell className='text-center'>{`₱${(ingredient.unitCost).toFixed(2)}`}</TableCell>
+              <TableCell className='text-center'>{ingredient.ingredientUnitValue}</TableCell>
+              <TableCell className='text-center'>{`₱${(ingredient.ingredientUnitCost).toFixed(2)}`}</TableCell>
               <TableCell className='flex gap-1'>                 
                 <Button 
                   className='rounded cursor-pointer px-3'

@@ -5,7 +5,7 @@ import Sidebar from './components/Sidebar';
 
 import IngredientsPage from './components/pages/IngredientsPage';
 import OtherSuppliesPage from './components/pages/OtherSuppliesPage';
-import PricingIngredientsPage from './components/pages/PricingIngredientsPage';
+import PricingPage from './components/pages/PricingPage';
 
 import { ToastContainer } from 'react-toastify';
 
@@ -17,8 +17,8 @@ const App = () => {
 
   const [ingredients, setIngredients] = useState([]);
   const [ingredientName, setIngredientName] = useState('');
-  const [unitValue, setUnitValue] = useState('');
-  const [unitCost, setUnitCost] = useState(0);
+  const [ingredientUnitValue, setIngredientUnitValue] = useState('');
+  const [ingredientUnitCost, setIngredientUnitCost] = useState(0);
 
   return (
     <div>
@@ -30,22 +30,19 @@ const App = () => {
         <IngredientsPage 
           ingredients={ingredients} setIngredients={setIngredients}
           ingredientName={ingredientName} setIngredientName={setIngredientName} 
-          unitValue={unitValue} setUnitValue={setUnitValue}
-          unitCost={unitCost} setUnitCost={setUnitCost}
+          ingredientUnitValue={ingredientUnitValue} setIngredientUnitValue={setIngredientUnitValue}
+          ingredientUnitCost={ingredientUnitCost} setIngredientUnitCost={setIngredientUnitCost}
         />        
       </main>
       
       <div className='flex'>
-          <OtherSuppliesPage />
+          <OtherSuppliesPage
+            
+          />
       </div>
 
       <div className='flex'>
-          <PricingIngredientsPage 
-            ingredients={ingredients} setIngredients={setIngredients}
-            ingredientName={ingredientName} setIngredientName={setIngredientName}
-            unitValue={unitValue} setUnitValue={setUnitValue}
-            unitCost={unitCost} setUnitCost={setUnitCost}
-          />
+          <PricingPage ingredients={ingredients} />
       </div>
 
       <ToastContainer />
