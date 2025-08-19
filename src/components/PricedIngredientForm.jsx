@@ -161,7 +161,7 @@ const PricedIngredientForm = ({
           {mode === "edit" && 
             <Button className='text-black bg-primary-foreground cursor-pointer 
               hover:bg-accent hover:text-accent-foreground border-2 mr-12' 
-              onClick={setMode('add')}>
+              onClick={() => setMode('add')}>
               Cancel
             </Button>
           }
