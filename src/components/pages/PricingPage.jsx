@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 import {
   Card,
@@ -11,32 +11,89 @@ import {
 import PricedIngredientForm from "../PricedIngredientForm";
 import PricedIngredientsTotalUnitCost from "../PricedIngredientsTotalCost";
 import PricedIngredientsTable from "../PricedIngredientsTable";
+import PricedSuppliesForm from "../PricedSuppliesForm";
+import PricedSuppliesTable from "../PricedSuppliesTable";
 
-const PricingPage = ({ ingredients }) => {
+const PricingPage = ({ ingredients, supplies }) => {
 
   const [mode, setMode] = useState('add');
 
   const [pricedIngredients, setPricedIngredients] = useState([]);   
   const [pricedIngredientName, setPricedIngredientName] = useState('');
+  const [ingredientQtyNeeded, setIngredientQtyNeeded] = useState(0);
+  const [ingredientUnitValue, setIngredientUnitValue] = useState('');
+  const [ingredientUnitCost, setIngredientUnitCost] = useState(0);
+  const [ingredientCost, setIngredientCost] = useState(0);
 
   const [pricedSupplies, setPricedSupplies] = useState([]);   
   const [pricedSupplyName, setPricedSupplyName] = useState('');
+  const [supplyQtyNeeded, setSupplyQtyNeeded] = useState(0);
+  const [supplyUnitValue, setSupplyUnitValue] = useState('');
+  const [supplyUnitCost, setSupplyUnitCost] = useState(0);
+  const [supplyCost, setSupplyCost] = useState(0);
 
-  const [qtyNeeded, setQtyNeeded] = useState(0);
-  const [unitValue, setUnitValue] = useState('');
-  const [unitCost, setUnitCost] = useState(0);
-  const [cost, setCost] = useState(0);
+  const ingredientFormState = {
 
-  const handleEditClick = (ingredient) => {
+    pricedIngredients, setPricedIngredients,
+    pricedIngredientName, setPricedIngredientName,
+    ingredientQtyNeeded, setIngredientQtyNeeded,
+    ingredientUnitValue, setIngredientUnitValue,
+    ingredientUnitCost, setIngredientUnitCost,
+    ingredientCost, setIngredientCost,
+    mode, setMode
+
+  }
+
+  const suppliesFormState = {
+
+    pricedSupplies, setPricedSupplies,
+    pricedSupplyName, setPricedSupplyName,
+    supplyQtyNeeded, setSupplyQtyNeeded,
+    supplyUnitValue, setSupplyUnitValue,
+    supplyUnitCost, setSupplyUnitCost,
+    supplyCost, setSupplyCost,
+    mode, setMode
+
+  }
+
+  
+  const handleEditClickIngredient = (ingredient) => {
 
     setPricedIngredientName(ingredient.pricedIngredientName);
-    setQtyNeeded(ingredient.qtyNeeded);
-    setUnitValue(ingredient.unitValue);
-    setUnitCost(ingredient.unitCost);
-    setCost(ingredient.cost);
+    setIngredientQtyNeeded(ingredient.ingredientQtyNeeded);
+    setIngredientUnitValue(ingredient.ingredientUnitValue);
+    setIngredientUnitCost(ingredient.ingredientUnitCost);
+    setIngredientCost(ingredient.ingredientCost);
     setMode('edit');
 
   };
+
+  const handleEditClickSupply = (supply) => {
+
+    setPricedSupplyName(supply.pricedSupplyName);
+    setSupplyQtyNeeded(supply.supplyQtyNeeded);
+    setSupplyUnitValue(supply.supplyUnitValue);
+    setSupplyUnitCost(supply.supplyUnitCost);
+    setSupplyCost(supply.supplyCost);
+    setMode('edit');
+
+  };
+
+  const [pricedIngredientsTotalCost, setPricedIngredientsTotalCost] = useState('');
+
+  const totalIngredientsCost = pricedIngredients.reduce((sum, pricedIngredient) => sum + pricedIngredient.ingredientCost, 0);
+
+  useEffect(() => {
+    setPricedIngredientsTotalCost(totalIngredientsCost);
+  }, [totalIngredientsCost, setPricedIngredientsTotalCost]);
+
+  const [pricedSuppliesTotalCost, setPricedSuppliesTotalCost] = useState('');
+
+  const totalSuppliesCost = pricedIngredients.reduce((sum, pricedIngredient) => sum + pricedIngredient.ingredientCost, 0);
+
+  useEffect(() => {
+    setPricedSuppliesTotalCost(totalSuppliesCost);
+  }, [totalSuppliesCost, setPricedIngredientsTotalCost]);
 
   return (
 
@@ -57,14 +114,7 @@ const PricingPage = ({ ingredients }) => {
           <CardContent>
 
             <PricedIngredientForm
-              ingredients={ingredients} 
-              pricedIngredients={pricedIngredients} setPricedIngredients={setPricedIngredients}
-              pricedIngredientName={pricedIngredientName} setPricedIngredientName={setPricedIngredientName}
-              qtyNeeded={qtyNeeded} setQtyNeeded={setQtyNeeded}
-              unitValue={unitValue} setUnitValue={setUnitValue}
-              unitCost={unitCost} setUnitCost={setUnitCost}
-              cost={cost} setCost={setCost}
-              mode={mode} setMode={setMode} 
+              ingredients={ingredients} ingredientFormState={ingredientFormState}
             />
 
           </CardContent>
@@ -82,14 +132,14 @@ const PricingPage = ({ ingredients }) => {
 
             <PricedIngredientsTable 
               pricedIngredients={pricedIngredients} setPricedIngredients={setPricedIngredients}
-              handleEditClick={handleEditClick}              
+              handleEditClickIngredient={handleEditClickIngredient}              
             />
             
             {(!pricedIngredients || pricedIngredients.length === 0) &&
               <p className="text-sm text-primary mt-5">No priced ingredients yet.</p>
             }
 
-            <PricedIngredientsTotalUnitCost pricedIngredients={pricedIngredients} />
+            <p className="text-right text-sm font-bold mr-5 mt-5">Priced Ingredients' Total Cost: ₱{totalIngredientsCost.toFixed(2)}</p>
 
           </CardContent>
         
@@ -110,15 +160,8 @@ const PricingPage = ({ ingredients }) => {
 
           <CardContent>
 
-            <PricedIngredientForm
-              ingredients={ingredients} 
-              pricedIngredients={pricedIngredients} setPricedIngredients={setPricedIngredients}
-              pricedIngredientName={pricedIngredientName} setPricedIngredientName={setPricedIngredientName}
-              qtyNeeded={qtyNeeded} setQtyNeeded={setQtyNeeded}
-              unitValue={unitValue} setUnitValue={setUnitValue}
-              unitCost={unitCost} setUnitCost={setUnitCost}
-              cost={cost} setCost={setCost}
-              mode={mode} setMode={setMode} 
+            <PricedSuppliesForm
+              supplies={supplies} suppliesFormState={suppliesFormState}
             />
 
           </CardContent>
@@ -134,16 +177,16 @@ const PricingPage = ({ ingredients }) => {
 
           <CardContent>
 
-            <PricedIngredientsTable 
-              pricedIngredients={pricedIngredients} setPricedIngredients={setPricedIngredients}
-              handleEditClick={handleEditClick}              
+            <PricedSuppliesTable 
+              pricedSupplies={pricedSupplies} setPricedSupplies={setPricedSupplies}
+              handleEditClickSupply={handleEditClickSupply}              
             />
             
-            {(!pricedIngredients || pricedIngredients.length === 0) &&
-              <p className="text-sm text-primary mt-5">No priced ingredients yet.</p>
+            {(!pricedSupplies || pricedSupplies.length === 0) &&
+              <p className="text-sm text-primary mt-5">No priced supplies yet.</p>
             }
 
-            <PricedIngredientsTotalUnitCost pricedIngredients={pricedIngredients} />
+            <p className="text-right text-sm font-bold mr-5 mt-5">Priced Supplies' Total Cost: ₱{totalSuppliesCost.toFixed(2)}</p>
 
           </CardContent>
         

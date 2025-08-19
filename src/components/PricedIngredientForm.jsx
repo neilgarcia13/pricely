@@ -7,20 +7,24 @@ import { Button } from "@/components/ui/button";
 import { toast } from "react-toastify";
 import IngredientsCombobox from "./IngredientsCombobox";
 
-const PricedIngredientForm = ({
-  ingredients,
-  pricedIngredients, setPricedIngredients,
-  pricedIngredientName, setPricedIngredientName,
-  qtyNeeded, setQtyNeeded,
-  unitValue, setUnitValue,
-  unitCost, setUnitCost,
-  cost, setCost,
-  mode, setMode, }) => {
+const PricedIngredientForm = ({ ingredients, ingredientFormState }) => {
+
+  const {
+
+    pricedIngredients, setPricedIngredients,
+    pricedIngredientName, setPricedIngredientName,
+    ingredientQtyNeeded, setIngredientQtyNeeded,
+    ingredientUnitValue, setIngredientUnitValue,
+    ingredientUnitCost, setIngredientUnitCost,
+    ingredientCost, setIngredientCost,
+    mode, setMode
+
+  } = ingredientFormState;
 
   const [error, setError] = useState("");
 
   const addIngredient = (newIngredient) => {
-    setPricedIngredients((prev) => [...prev, newIngredient]);
+    setPricedIngredients((prev) => [...prev, {...newIngredient, id: crypto.randomUUID()}]);
   };
 
   const updateIngredient = (updatedIngredient) => {
@@ -48,10 +52,10 @@ const PricedIngredientForm = ({
     const newIngredient = {
       pricedIngredientId: crypto.randomUUID(),
       pricedIngredientName: pricedIngredientName,
-      qtyNeeded: qtyNeeded,
-      unitValue: unitValue,
-      unitCost: unitCost,
-      cost: cost
+      ingredientQtyNeeded: ingredientQtyNeeded,
+      ingredientUnitValue: ingredientUnitValue,
+      ingredientUnitCost: ingredientUnitCost,
+      ingredientCost: ingredientCost
     };
 
     if (mode === "add") {
@@ -69,18 +73,18 @@ const PricedIngredientForm = ({
 
   const calculateTotalCost = () => {
 
-    const costTotal = qtyNeeded * unitCost;
-    setCost(costTotal);
+    const costTotal = ingredientQtyNeeded * ingredientUnitCost;
+    setIngredientCost(costTotal);
 
   }
 
   const clearAllFormFields = () => {
 
     setPricedIngredientName('');
-    setQtyNeeded('')
-    setUnitValue('');
-    setUnitCost(0);
-    setCost(0);
+    setIngredientQtyNeeded('')
+    setIngredientUnitValue('');
+    setIngredientUnitCost(0);
+    setIngredientCost(0);
     
   }
 
@@ -88,7 +92,7 @@ const PricedIngredientForm = ({
 
     calculateTotalCost();
 
-  }, [qtyNeeded, unitCost])
+  }, [ingredientQtyNeeded, ingredientUnitCost])
 
   return (
     <>
@@ -106,7 +110,7 @@ const PricedIngredientForm = ({
             setPricedIngredientName(val);
             setError(""); // clear error when user selects a value
           }}
-          setUnitValue={setUnitValue} setUnitCost={setUnitCost}
+          setIngredientUnitValue={setIngredientUnitValue} setIngredientUnitCost={setIngredientUnitCost}
         />
 
         {error && <p className="text-sm text-destructive mb-8">{error}</p>}
@@ -119,8 +123,8 @@ const PricedIngredientForm = ({
           type='number' id='qtyNeeded' placeholder='Enter quantity needed'
           min='1'
           required
-          value={qtyNeeded}
-          onChange={(e) => setQtyNeeded(e.target.value)}>
+          value={ingredientQtyNeeded}
+          onChange={(e) => setIngredientQtyNeeded(e.target.value)}>
         </Input>
 
         <Label htmlFor='unit' className='mb-2 font-bold'>
@@ -130,7 +134,7 @@ const PricedIngredientForm = ({
           className='mb-8' 
           type='text' id='unit' placeholder='Select an ingredient first'
           readOnly
-          value={unitValue}
+          value={ingredientUnitValue}
           >
         </Input>
 
@@ -142,7 +146,7 @@ const PricedIngredientForm = ({
           className='mb-8' 
           type='text' id='unitCost'
           readOnly
-          value={qtyNeeded === 0 ? 0 : `₱${unitCost.toFixed(2)}`}>
+          value={ingredientQtyNeeded === 0 ? 0 : `₱${ingredientUnitCost.toFixed(2)}`}>
         </Input>
         
         <Label htmlFor='cost' className='mb-2 font-bold'>
@@ -152,7 +156,7 @@ const PricedIngredientForm = ({
           className='mb-8' 
           type='text' id='Cost' placeholder='Cost'
           readOnly
-          value={qtyNeeded !== 0 ? `₱${cost.toFixed(2)}` : 0}                   
+          value={ingredientQtyNeeded !== 0 ? `₱${ingredientCost.toFixed(2)}` : 0}                   
           >
         </Input>
 

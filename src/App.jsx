@@ -15,13 +15,13 @@ import MainLayout from './layouts/MainLayout';
 
 const App = () => {
 
-  //Ingredients Hooks
+  //Ingredients States
   const [ingredients, setIngredients] = useState([]);
   const [ingredientName, setIngredientName] = useState('');
   const [ingredientUnitValue, setIngredientUnitValue] = useState('');
   const [ingredientUnitCost, setIngredientUnitCost] = useState(0);
 
-  //Supplies Hooks
+  //Supplies States
   const [supplies, setSupplies] = useState([]);
   const [supplyName, setSupplyName] = useState('');
   const [supplyUnitValue, setSupplyUnitValue] = useState('');

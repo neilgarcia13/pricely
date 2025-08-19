@@ -11,7 +11,7 @@ import { Button } from "@/components/ui/button";
 import { toast } from "react-toastify";
 
 const PricedIngredientsTable = ({ 
-  pricedIngredients, setPricedIngredients, handleEditClick }) => {
+  pricedIngredients, setPricedIngredients, handleEditClickIngredient }) => {
 
   const deleteIngredient = (id) => {
     const confirm = window.confirm('Are you sure you want to delete this ingredient?');
@@ -20,7 +20,6 @@ const PricedIngredientsTable = ({
     setPricedIngredients(pricedIngredients.filter((pricedIngredient) => pricedIngredient.pricedIngredientId !== id));
     toast.success('Ingredient deleted successfully.');
   }
-
 
   return (
     <>
@@ -43,14 +42,14 @@ const PricedIngredientsTable = ({
             
             <TableRow key={pricedIngredient.pricedIngredientId}>  
               <TableCell className="font-semibold">{pricedIngredient.pricedIngredientName}</TableCell>
-              <TableCell className='text-center'>{pricedIngredient.qtyNeeded}</TableCell>
-              <TableCell className='text-center'>{pricedIngredient.unitValue}</TableCell>
-              <TableCell className='text-center'>{`₱${(pricedIngredient.unitCost).toFixed(2)}`}</TableCell>
-              <TableCell className='text-center'>{`₱${(pricedIngredient.cost).toFixed(2)}`}</TableCell>
+              <TableCell className='text-center'>{pricedIngredient.ingredientQtyNeeded}</TableCell>
+              <TableCell className='text-center'>{pricedIngredient.ingredientUnitValue}</TableCell>
+              <TableCell className='text-center'>{`₱${(pricedIngredient.ingredientUnitCost).toFixed(2)}`}</TableCell>
+              <TableCell className='text-center'>{`₱${(pricedIngredient.ingredientCost).toFixed(2)}`}</TableCell>
               <TableCell className='flex gap-1'>                 
                 <Button 
                   className='rounded cursor-pointer px-3'
-                  onClick={() => handleEditClick(pricedIngredient)}>
+                  onClick={() => handleEditClickIngredient(pricedIngredient)}>
                   Edit
                 </Button>
 

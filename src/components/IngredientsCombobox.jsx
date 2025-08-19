@@ -22,18 +22,10 @@ import {
 const IngredientsCombobox = ({
   ingredients, 
   value, onValueChange, 
-  setUnitValue,setUnitCost }) => {
+  setIngredientUnitValue,setIngredientUnitCost }) => {
 
   const [open, setOpen] = useState(false);
 
-  const handleAutofill = (ingredient) => {
-  
-    setUnitValue(ingredient.unitValue);
-    setUnitCost(ingredient.unitCost);
-
-  };
-
-  
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
@@ -61,8 +53,8 @@ const IngredientsCombobox = ({
                   onSelect={(selectedValue) => {
                     onValueChange(selectedValue);
                     setOpen(false);
-                    setUnitValue(ingredient.ingredientUnitValue);
-                    setUnitCost(ingredient.ingredientUnitCost);
+                    setIngredientUnitValue(ingredient.ingredientUnitValue);
+                    setIngredientUnitCost(ingredient.ingredientUnitCost);
                   }}
                 >
                   {ingredient.ingredientName}
