@@ -12,6 +12,8 @@ import PricedIngredientForm from "../PricedIngredientForm";
 import PricedIngredientsTable from "../PricedIngredientsTable";
 import PricedSuppliesForm from "../PricedSuppliesForm";
 import PricedSuppliesTable from "../PricedSuppliesTable";
+import RecipeInfo from "../RecipeInfo";
+import PricingSummary from "../PricingSummary";
 
 const PricingPage = ({ ingredients, supplies }) => {
 
@@ -186,6 +188,49 @@ const PricingPage = ({ ingredients, supplies }) => {
           </CardContent>
         
         </Card>
+      </div>
+
+      <div className="flex flex-row justify-around">
+
+        <Card className='w-xl'>
+
+          <CardHeader>
+            <CardTitle className='text-3xl'>
+              Recipe Information
+            </CardTitle>
+            <CardDescription className='text-[16px]'>
+              Insert your recipe image so that you can see it with the recipe name below.
+            </CardDescription>
+          </CardHeader>
+
+          <CardContent>
+
+            <RecipeInfo/>
+
+          </CardContent>
+        
+        </Card>
+
+        <Card className='w-xl'>
+
+          <CardHeader>
+            <CardTitle className='text-3xl'>
+              Price It!
+            </CardTitle>
+            <CardDescription className='text-[16px]'>
+              Enter desired target margin and see the calculated prices below.
+            </CardDescription>
+          </CardHeader>
+
+          <CardContent>
+            <PricingSummary 
+              pricedIngredientsTotalCost={pricedIngredientsTotalCost}
+              pricedSuppliesTotalCost={pricedSuppliesTotalCost}
+            />
+          </CardContent>
+        
+        </Card>
+
       </div>
       
     </div>
