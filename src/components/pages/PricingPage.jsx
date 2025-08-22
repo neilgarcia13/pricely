@@ -84,21 +84,11 @@ const PricingPage = ({ ingredients, supplies }) => {
 
   };
 
-  const [pricedIngredientsTotalCost, setPricedIngredientsTotalCost] = useState('');
+  // Function to calculate total cost
+  const calculateTotalCost = (items, costKey) => items.reduce((sum, item) => sum + item[costKey], 0);
 
-  const totalIngredientsCost = pricedIngredients.reduce((sum, pricedIngredient) => sum + pricedIngredient.ingredientCost, 0);
-
-  useEffect(() => {
-    setPricedIngredientsTotalCost(totalIngredientsCost);
-  }, [totalIngredientsCost, setPricedIngredientsTotalCost]);
-
-  const [pricedSuppliesTotalCost, setPricedSuppliesTotalCost] = useState('');
-
-  const totalSuppliesCost = pricedIngredients.reduce((sum, pricedIngredient) => sum + pricedIngredient.ingredientCost, 0);
-
-  useEffect(() => {
-    setPricedSuppliesTotalCost(totalSuppliesCost);
-  }, [totalSuppliesCost, setPricedIngredientsTotalCost]);
+  const pricedIngredientsTotalCost = calculateTotalCost(pricedIngredients, "ingredientCost");
+  const pricedSuppliesTotalCost = calculateTotalCost(pricedSupplies, "supplyCost");
 
   return (
 
@@ -144,7 +134,7 @@ const PricingPage = ({ ingredients, supplies }) => {
               <p className="text-sm text-primary mt-5">No priced ingredients yet.</p>
             }
 
-            <p className="text-right text-sm font-bold mr-5 mt-5">Priced Ingredients' Total Cost: ₱{totalIngredientsCost.toFixed(2)}</p>
+            <p className="text-right text-sm font-bold mr-5 mt-5">Priced Ingredients' Total Cost: ₱{pricedIngredientsTotalCost.toFixed(2)}</p>
 
           </CardContent>
         
@@ -191,7 +181,7 @@ const PricingPage = ({ ingredients, supplies }) => {
               <p className="text-sm text-primary mt-5">No priced supplies yet.</p>
             }
 
-            <p className="text-right text-sm font-bold mr-5 mt-5">Priced Supplies' Total Cost: ₱{totalSuppliesCost.toFixed(2)}</p>
+            <p className="text-right text-sm font-bold mr-5 mt-5">Priced Supplies' Total Cost: ₱{pricedSuppliesTotalCost.toFixed(2)}</p>
 
           </CardContent>
         
