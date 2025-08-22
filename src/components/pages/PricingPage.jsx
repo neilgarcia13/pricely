@@ -9,7 +9,6 @@ import {
 } from "@/components/ui/card";
 
 import PricedIngredientForm from "../PricedIngredientForm";
-import PricedIngredientsTotalUnitCost from "../PricedIngredientsTotalCost";
 import PricedIngredientsTable from "../PricedIngredientsTable";
 import PricedSuppliesForm from "../PricedSuppliesForm";
 import PricedSuppliesTable from "../PricedSuppliesTable";
@@ -18,14 +17,16 @@ const PricingPage = ({ ingredients, supplies }) => {
 
   const [mode, setMode] = useState('add');
 
-  const [pricedIngredients, setPricedIngredients] = useState([]);   
+  const [pricedIngredients, setPricedIngredients] = useState([]);
+  const [pricedIngredientId, setPricedIngredientId] = useState(null);
   const [pricedIngredientName, setPricedIngredientName] = useState('');
   const [ingredientQtyNeeded, setIngredientQtyNeeded] = useState(0);
   const [ingredientUnitValue, setIngredientUnitValue] = useState('');
   const [ingredientUnitCost, setIngredientUnitCost] = useState(0);
   const [ingredientCost, setIngredientCost] = useState(0);
 
-  const [pricedSupplies, setPricedSupplies] = useState([]);   
+  const [pricedSupplies, setPricedSupplies] = useState([]);
+  const [pricedSupplyId, setPricedSupplyId] = useState(null);
   const [pricedSupplyName, setPricedSupplyName] = useState('');
   const [supplyQtyNeeded, setSupplyQtyNeeded] = useState(0);
   const [supplyUnitValue, setSupplyUnitValue] = useState('');
@@ -35,6 +36,7 @@ const PricingPage = ({ ingredients, supplies }) => {
   const ingredientFormState = {
 
     pricedIngredients, setPricedIngredients,
+    pricedIngredientId, setPricedIngredientId,
     pricedIngredientName, setPricedIngredientName,
     ingredientQtyNeeded, setIngredientQtyNeeded,
     ingredientUnitValue, setIngredientUnitValue,
@@ -47,6 +49,7 @@ const PricingPage = ({ ingredients, supplies }) => {
   const suppliesFormState = {
 
     pricedSupplies, setPricedSupplies,
+    pricedSupplyId, setPricedSupplyId,
     pricedSupplyName, setPricedSupplyName,
     supplyQtyNeeded, setSupplyQtyNeeded,
     supplyUnitValue, setSupplyUnitValue,
@@ -59,6 +62,7 @@ const PricingPage = ({ ingredients, supplies }) => {
   
   const handleEditClickIngredient = (ingredient) => {
 
+    setPricedIngredientId(ingredient.pricedIngredientId);
     setPricedIngredientName(ingredient.pricedIngredientName);
     setIngredientQtyNeeded(ingredient.ingredientQtyNeeded);
     setIngredientUnitValue(ingredient.ingredientUnitValue);
@@ -70,6 +74,7 @@ const PricingPage = ({ ingredients, supplies }) => {
 
   const handleEditClickSupply = (supply) => {
 
+    setPricedSupplyId(supply.pricedSupplyId);
     setPricedSupplyName(supply.pricedSupplyName);
     setSupplyQtyNeeded(supply.supplyQtyNeeded);
     setSupplyUnitValue(supply.supplyUnitValue);

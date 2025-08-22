@@ -9,6 +9,7 @@ import { toast } from "react-toastify";
 
 const OtherSuppliesForm = ({
   supplies, setSupplies,
+  supplyId, setSupplyId,
   supplyName, setSupplyName,
   packagePrice, setPackagePrice,
   qtyPerPack, setQtyPerPack,
@@ -26,7 +27,7 @@ const OtherSuppliesForm = ({
 
     setSupplies(
       supplies.map((supply) =>
-        supply.id === updatedSupply.id ? updatedSupply : supply
+        supply.supplyId === updatedSupply.supplyId ? updatedSupply : supply
       )
     );
     
@@ -45,7 +46,7 @@ const OtherSuppliesForm = ({
     }
 
     const newSupply = {
-      supplyId: crypto.randomUUID(),
+      supplyId: mode === 'add' ? crypto.randomUUID() : supplyId,
       supplyName: supplyName,
       packagePrice: packagePrice,
       qtyPerPack: qtyPerPack,
@@ -76,12 +77,14 @@ const OtherSuppliesForm = ({
   }
 
   const clearAllFormFields = () => {
-
+    
+    setSupplyId(null);
     setSupplyName('');
     setPackagePrice(0);
     setQtyPerPack(0);
     setSupplyUnitValue('');
     setSupplyUnitCost(0);
+
   }
 
   useEffect(() => {

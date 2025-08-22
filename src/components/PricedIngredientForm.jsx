@@ -10,8 +10,9 @@ import IngredientsCombobox from "./IngredientsCombobox";
 const PricedIngredientForm = ({ ingredients, ingredientFormState }) => {
 
   const {
-
+    
     pricedIngredients, setPricedIngredients,
+    pricedIngredientId, setPricedIngredientId,
     pricedIngredientName, setPricedIngredientName,
     ingredientQtyNeeded, setIngredientQtyNeeded,
     ingredientUnitValue, setIngredientUnitValue,
@@ -24,14 +25,14 @@ const PricedIngredientForm = ({ ingredients, ingredientFormState }) => {
   const [error, setError] = useState("");
 
   const addIngredient = (newIngredient) => {
-    setPricedIngredients((prev) => [...prev, {...newIngredient, id: crypto.randomUUID()}]);
+    setPricedIngredients((prev) => [...prev, newIngredient]);
   };
 
   const updateIngredient = (updatedIngredient) => {
 
     setPricedIngredients(
       pricedIngredients.map((pricedIngredient) =>
-        pricedIngredient.id === updatedIngredient.id ? updatedIngredient : pricedIngredient
+        pricedIngredient.pricedIngredientId === updatedIngredient.pricedIngredientId ? updatedIngredient : pricedIngredient
       )
     );
     
@@ -50,12 +51,12 @@ const PricedIngredientForm = ({ ingredients, ingredientFormState }) => {
     }
 
     const newIngredient = {
-      pricedIngredientId: crypto.randomUUID(),
-      pricedIngredientName: pricedIngredientName,
-      ingredientQtyNeeded: ingredientQtyNeeded,
-      ingredientUnitValue: ingredientUnitValue,
-      ingredientUnitCost: ingredientUnitCost,
-      ingredientCost: ingredientCost
+      pricedIngredientId: mode === 'add' ? crypto.randomUUID() : pricedIngredientId,
+      pricedIngredientName,
+      ingredientQtyNeeded,
+      ingredientUnitValue,
+      ingredientUnitCost,
+      ingredientCost
     };
 
     if (mode === "add") {
@@ -80,6 +81,7 @@ const PricedIngredientForm = ({ ingredients, ingredientFormState }) => {
 
   const clearAllFormFields = () => {
 
+    setPricedIngredientId(null);
     setPricedIngredientName('');
     setIngredientQtyNeeded('')
     setIngredientUnitValue('');

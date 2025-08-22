@@ -13,6 +13,7 @@ const PricedSuppliesForm = ({
   const {
 
     pricedSupplies, setPricedSupplies,
+    pricedSupplyId, setPricedSupplyId,
     pricedSupplyName, setPricedSupplyName,
     supplyQtyNeeded, setSupplyQtyNeeded,
     supplyUnitValue, setSupplyUnitValue,
@@ -32,7 +33,7 @@ const PricedSuppliesForm = ({
 
     setPricedSupplies(
       pricedSupplies.map((pricedSupply) =>
-        pricedSupply.id === updatedSupply.id ? updatedSupply : pricedSupply
+        pricedSupply.pricedSupplyId === updatedSupply.pricedSupplyId ? updatedSupply : pricedSupply
       )
     );
     
@@ -51,7 +52,7 @@ const PricedSuppliesForm = ({
     }
 
     const newSupply = {
-      pricedSupplyId: crypto.randomUUID(),
+      pricedSupplyId: mode === 'add' ? crypto.randomUUID() : pricedSupplyId,
       pricedSupplyName: pricedSupplyName,
       supplyQtyNeeded: supplyQtyNeeded,
       supplyUnitValue: supplyUnitValue,
@@ -81,6 +82,7 @@ const PricedSuppliesForm = ({
 
   const clearAllFormFields = () => {
 
+    setPricedSupplyId(null);
     setPricedSupplyName('');
     setSupplyQtyNeeded('')
     setSupplyUnitValue('');

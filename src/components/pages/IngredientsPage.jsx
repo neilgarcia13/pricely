@@ -11,8 +11,9 @@ import {
 import IngredientsTable from "../IngredientsTable";
 import IngredientForm from "../IngredientForm";
 
-const IngredientsPage = ({ 
+const IngredientsPage = ({
     ingredients, setIngredients,
+    ingredientId, setIngredientId,
     ingredientName, setIngredientName,
     ingredientUnitValue, setIngredientUnitValue,
     ingredientUnitCost, setIngredientUnitCost
@@ -24,13 +25,15 @@ const IngredientsPage = ({
   
   const handleEditClick = (ingredient) => {
 
+    setIngredientId(ingredient.ingredientId);
     setIngredientName(ingredient.ingredientName);
     setPackagePrice(ingredient.packagePrice);
     setQtyPerPack(ingredient.qtyPerPack);
     setIngredientUnitValue(ingredient.ingredientUnitValue);
     setIngredientUnitCost(ingredient.ingredientUnitCost);
-    setMode('edit');
 
+    setMode('edit');
+    
   };
 
   return (
@@ -52,6 +55,7 @@ const IngredientsPage = ({
 
           <IngredientForm 
             ingredients={ingredients} setIngredients={setIngredients}
+            ingredientId={ingredientId} setIngredientId={setIngredientId}
             ingredientName={ingredientName} setIngredientName={setIngredientName}
             packagePrice={packagePrice} setPackagePrice={setPackagePrice}
             qtyPerPack={qtyPerPack} setQtyPerPack={setQtyPerPack}

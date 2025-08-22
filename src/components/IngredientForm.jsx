@@ -9,6 +9,7 @@ import { toast } from "react-toastify";
 
 const IngredientForm = ({
   ingredients, setIngredients,
+  ingredientId, setIngredientId,
   ingredientName, setIngredientName,
   packagePrice, setPackagePrice,
   qtyPerPack, setQtyPerPack,
@@ -26,7 +27,7 @@ const IngredientForm = ({
 
     setIngredients(
       ingredients.map((ingredient) =>
-        ingredient.id === updatedIngredient.id ? updatedIngredient : ingredient
+        ingredient.ingredientId === updatedIngredient.ingredientId ? updatedIngredient : ingredient
       )
     );
     
@@ -45,12 +46,12 @@ const IngredientForm = ({
     }
 
     const newIngredient = {
-      ingredientId: crypto.randomUUID(),
-      ingredientName: ingredientName,
-      packagePrice: packagePrice,
-      qtyPerPack: qtyPerPack,
-      ingredientUnitValue: ingredientUnitValue,
-      ingredientUnitCost: ingredientUnitCost
+      ingredientId: mode === 'add' ? crypto.randomUUID() : ingredientId,
+      ingredientName,
+      packagePrice,
+      qtyPerPack,
+      ingredientUnitValue,
+      ingredientUnitCost
     };
 
     if (mode === "add") {
@@ -58,11 +59,10 @@ const IngredientForm = ({
       toast.success('Ingredient added successfully.');
     } else {
       updateIngredient(newIngredient);
-      toast.success('Ingredient updated successfully.')
+      toast.success('Ingredient updated successfully.');
     }
     
     setError('');
-
     clearAllFormFields();
     
   }
@@ -75,7 +75,7 @@ const IngredientForm = ({
   }
 
   const clearAllFormFields = () => {
-
+    setIngredientId(null);
     setIngredientName('');
     setPackagePrice(0);
     setQtyPerPack(0);

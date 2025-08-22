@@ -13,6 +13,7 @@ import OtherSuppliesForm from "../OtherSuppliesForm";
 
 const OtherSuppliesPage = ({
   supplies, setSupplies,
+  supplyId, setSupplyId,
   supplyName, setSupplyName,
   supplyUnitValue, setSupplyUnitValue,
   supplyUnitCost, setSupplyUnitCost
@@ -24,11 +25,13 @@ const OtherSuppliesPage = ({
   
   const handleEditClick = (supply) => {
 
+    setSupplyId(supply.supplyId);
     setSupplyName(supply.supplyName);
     setPackagePrice(supply.packagePrice);
     setQtyPerPack(supply.qtyPerPack);
     setSupplyUnitValue(supply.supplyUnitValue);
     setSupplyUnitCost(supply.supplyUnitCost);
+
     setMode('edit');
 
   };
@@ -52,6 +55,7 @@ const OtherSuppliesPage = ({
 
           <OtherSuppliesForm 
             supplies={supplies} setSupplies={setSupplies}
+            supplyId={supplyId} setSupplyId={setSupplyId}
             supplyName={supplyName} setSupplyName={setSupplyName}
             packagePrice={packagePrice} setPackagePrice={setPackagePrice}
             qtyPerPack={qtyPerPack} setQtyPerPack={setQtyPerPack}
