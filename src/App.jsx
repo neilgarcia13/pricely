@@ -12,6 +12,7 @@ import { ToastContainer } from 'react-toastify';
 import RecipeNameInput from './components/RecipeNameInput';
 import IngredientsTable from './components/IngredientsTable';
 import MainLayout from './layouts/MainLayout';
+import HomePage from './components/pages/HomePage';
 
 const App = () => {
 
@@ -30,12 +31,13 @@ const App = () => {
   const [supplyUnitCost, setSupplyUnitCost] = useState(0);
 
   return (
-    <div>
+    <div className='bg-sidebar'>
 
       <Navbar />
+      
+      <HomePage />
 
       <main className='flex'>
-        <Sidebar />
         <IngredientsPage 
           ingredients={ingredients} setIngredients={setIngredients}
           ingredientId={ingredientId} setIngredientId={setIngredientId}
@@ -45,7 +47,6 @@ const App = () => {
         />        
       </main>
 
-      
       <div className='flex'>
           <OtherSuppliesPage
             supplies={supplies} setSupplies={setSupplies}
