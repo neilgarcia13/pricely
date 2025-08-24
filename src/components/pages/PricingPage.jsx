@@ -199,7 +199,7 @@ const PricingPage = ({ ingredients, supplies }) => {
               Recipe Information
             </CardTitle>
             <CardDescription className='text-[16px]'>
-              Insert your recipe image so that you can see it with the recipe name below.
+              Upload your recipe image and view it with the recipe name below.
             </CardDescription>
           </CardHeader>
 

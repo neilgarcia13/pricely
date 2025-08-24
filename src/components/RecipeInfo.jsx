@@ -1,13 +1,54 @@
-import recipeImage from "../assets/images/pastil.jpg";
-
+import { useState } from "react";
+import { Upload } from "lucide-react";
 
 const RecipeInfo = () => {
+
+  const [selectedImage, setSelectedImage] = useState(null);
+
+  const handleOnChange = (e) => {
+
+    setSelectedImage(URL.createObjectURL(e.target.files[0]));
+
+  }
+
   return (
+
     <div>
-      <center><input type="file" name="" id="" /></center>
-      <center><img src={recipeImage} alt="" /></center>
-      <h1><center>Recipe Name: Chicken Pastil</center></h1>
+      
+      <input 
+        type="file" 
+        id="fileInput" 
+        hidden 
+        accept="image/*"
+        onChange={handleOnChange}
+      /> 
+
+      <label htmlFor="fileInput">
+
+        <span className="flex gap-2 justify-center w-full bg-primary-foreground cursor-pointer border rounded p-2 hover:bg-accent hover:text-accent-foreground transition-all">
+          <Upload />
+          Upload Recipe Image
+        </span>
+
+      </label>
+
+      {selectedImage && 
+        (
+          
+          <div className="flex justify-center mt-5 mb-5">
+            <img src={selectedImage} alt="Recipe Image" 
+              className="max-w-96 h-96 border-4 rounded p-3"            
+            />
+          </div>
+
+        )
+      
+      }
+
+      <h1 className="text-center font-bold text-xl">Recipe Name: Chicken Pastil</h1>
+
     </div>
+
   )
 }
 
