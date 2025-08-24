@@ -30,12 +30,14 @@ const App = () => {
   const [supplyUnitValue, setSupplyUnitValue] = useState('');
   const [supplyUnitCost, setSupplyUnitCost] = useState(0);
 
+  const [recipeName, setRecipeName] = useState('');
+
   return (
     <div className='bg-sidebar'>
 
       <Navbar />
-      
-      <HomePage />
+
+      <HomePage recipeName={recipeName} setRecipeName={setRecipeName} />
 
       <main className='flex'>
         <IngredientsPage 
@@ -57,7 +59,7 @@ const App = () => {
           />
       </div>
 
-      <PricingPage ingredients={ingredients} supplies={supplies} />
+      <PricingPage ingredients={ingredients} supplies={supplies} recipeName={recipeName} />
 
       <ToastContainer />
       

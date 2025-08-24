@@ -15,7 +15,7 @@ import PricedSuppliesTable from "../PricedSuppliesTable";
 import RecipeInfo from "../RecipeInfo";
 import PricingSummary from "../PricingSummary";
 
-const PricingPage = ({ ingredients, supplies }) => {
+const PricingPage = ({ ingredients, supplies, recipeName }) => {
 
   const [mode, setMode] = useState('add');
 
@@ -205,7 +205,7 @@ const PricingPage = ({ ingredients, supplies }) => {
 
           <CardContent>
 
-            <RecipeInfo/>
+            <RecipeInfo recipeName={recipeName} />
 
           </CardContent>
         

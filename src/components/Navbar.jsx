@@ -10,7 +10,7 @@ const Navbar = () => {
   return (
     <div>
 
-      <nav className='bg-primary-foreground rounded-b-4xl'>
+      <nav className='bg-primary-foreground w-full rounded-b-4xl'>
 
         <div className="flex h-20 items-center justify-between mx-5">
 

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Upload } from "lucide-react";
 
-const RecipeInfo = () => {
+const RecipeInfo = ({recipeName}) => {
 
   const [selectedImage, setSelectedImage] = useState(null);
 
@@ -25,7 +25,7 @@ const RecipeInfo = () => {
 
       <label htmlFor="fileInput">
 
-        <span className="flex gap-2 justify-center w-full bg-primary-foreground cursor-pointer border rounded p-2 hover:bg-accent hover:text-accent-foreground transition-all">
+        <span className="flex gap-2 justify-center w-full bg-primary-foreground cursor-pointer border rounded p-2 hover:bg-accent hover:text-accent-foreground transition duration-300">
           <Upload />
           Upload Recipe Image
         </span>
@@ -45,7 +45,7 @@ const RecipeInfo = () => {
       
       }
 
-      <h1 className="text-center font-bold text-xl">Recipe Name: Chicken Pastil</h1>
+      <h1 className="text-center font-bold text-xl">{recipeName ? `Recipe Name: ${recipeName}` : "No recipe name yet."}</h1>
 
     </div>
 
