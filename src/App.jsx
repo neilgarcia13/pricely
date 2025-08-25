@@ -13,6 +13,7 @@ import RecipeNameInput from './components/RecipeNameInput';
 import IngredientsTable from './components/IngredientsTable';
 import MainLayout from './layouts/MainLayout';
 import HomePage from './components/pages/HomePage';
+import Footer from './components/Footer';
 
 const App = () => {
 
@@ -61,6 +62,8 @@ const App = () => {
 
       <PricingPage ingredients={ingredients} supplies={supplies} recipeName={recipeName} />
 
+      <Footer />
+      
       <ToastContainer />
       
     </div>
