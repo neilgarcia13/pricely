@@ -45,7 +45,7 @@ const RecipeInfo = ({recipeName}) => {
       
       }
 
-      <h1 className="text-center font-bold text-xl">{recipeName ? `Recipe Name: ${recipeName}` : "No recipe name yet."}</h1>
+      <h1 className="text-center font-bold text-xl mt-5">{recipeName ? `Recipe Name: ${recipeName}` : "No recipe name yet."}</h1>
 
     </div>
 
