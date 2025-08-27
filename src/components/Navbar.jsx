@@ -1,33 +1,38 @@
+import { useState } from 'react';
 import { NavLink } from 'react-router-dom';
+
 import { Calculator } from 'lucide-react';
+import { Divide as Hamburger } from 'hamburger-react'
 
 const Navbar = () => {
 
   const linkClass = ({isActive}) => isActive 
-  ? 'bg-primary text-white transition duration-300 hover:bg-primary hover:text-white px-5 py-2 rounded-md' 
-  :'transition duration-300 hover:bg-primary hover:text-white px-5 py-2 rounded-md';
+  ? 'bg-primary text-white text-center text-[14px] md:text-lg transition duration-300 hover:bg-primary hover:text-white px-5 py-2 rounded-md' 
+  :'text-center text-[14px] md:text-lg transition duration-300 hover:bg-primary hover:text-white px-5 py-2 rounded-md';
+
+  const [open, setOpen] = useState(true);
 
   return (
     <div>
 
-      <nav className='bg-primary-foreground w-full rounded-b-4xl'>
+      <nav className='bg-primary-foreground relative rounded-b-4xl w-full'>
 
         <div className="flex h-20 items-center justify-between mx-5">
 
-          <div className="flex flex-1 items-center justify-center md:items-stretch md:justify-start">
+          <div className="flex flex-1 items-center justify-center md:text-2xl md:items-stretch md:justify-start">
 
             <NavLink className='flex flex-shrink-0 gap-2 items-center mr-4' to='/'>
 
               <Calculator color='black' size={24}/>
-              <h1 className='font-bold text-2xl'>Selling Price Calculator</h1>
+              <h1 className='text-lg md:text-2xl font-bold'>Selling Price Calculator</h1>
 
             </NavLink>
 
           </div>
 
-          <div className="md:ml-auto flex">
+          <div className="ml-auto flex">
 
-            <div className="flex space-x-2 items-center justify-center">
+            <div className="hidden sm:flex space-x-2 items-center justify-center">
 
               <NavLink className={ linkClass } to='/'>
                 Home
@@ -47,13 +52,44 @@ const Navbar = () => {
 
             </div>
 
+            <div className="block sm:hidden">
+
+              <Hamburger 
+                toggle={setOpen}
+                toggled={open}
+              />              
+
+            </div>
+
           </div>
 
-        </div>
+        </div>        
 
-        
+        {open && 
+        <div className='sm:hidden bg-white w-screen h-[320px] absolute top-20'>
 
-      </nav>
+          <div className='flex flex-col gap-3 justify-center items-center'>
+            <NavLink className='py-3 w-screen text-center text-lg transition duration-300 hover:bg-primary hover:text-white rounded' to='/'>
+              Home
+            </NavLink>
+
+            <NavLink className='py-3 w-screen text-center text-lg transition duration-300 hover:bg-primary hover:text-white rounded' to='/ingredients'>
+              Ingredients
+            </NavLink>
+
+            <NavLink className='py-3 w-screen text-center text-lg transition duration-300 hover:bg-primary hover:text-white rounded' to='/other-supplies'>
+              Other Supplies
+            </NavLink>
+
+            <NavLink className='py-3 w-screen text-center text-lg transition duration-300 hover:bg-primary hover:text-white rounded' to='/pricing'>
+              Pricing
+            </NavLink>
+
+          </div>
+
+        </div>}
+
+      </nav>      
       
     </div>
   )
