@@ -4,8 +4,8 @@ import { Calculator } from 'lucide-react';
 const Navbar = () => {
 
   const linkClass = ({isActive}) => isActive 
-  ? 'bg-neutral-100 text-neutral-900 transition duration-500 hover:bg-neutral-100 hover:text-neutral-900 rounded-md px-3 py-2' 
-  :'bg-neutral-900 text-neutral-100 transition duration-500 hover:bg-neutral-100 hover:text-neutral-900 rounded-md px-3 py-2';
+  ? 'bg-primary text-white transition duration-300 hover:bg-primary hover:text-white px-5 py-2 rounded-md' 
+  :'transition duration-300 hover:bg-primary hover:text-white px-5 py-2 rounded-md';
 
   return (
     <div>
@@ -16,12 +16,12 @@ const Navbar = () => {
 
           <div className="flex flex-1 items-center justify-center md:items-stretch md:justify-start">
 
-            <a className="flex flex-shrink-0 gap-2 items-center mr-4">
+            <NavLink className='flex flex-shrink-0 gap-2 items-center mr-4' to='/'>
 
               <Calculator color='black' size={24}/>
               <h1 className='font-bold text-2xl'>Selling Price Calculator</h1>
 
-            </a>
+            </NavLink>
 
           </div>
 
@@ -29,13 +29,21 @@ const Navbar = () => {
 
             <div className="flex space-x-2 items-center justify-center">
 
-              <a href="" className='px-5 py-2 rounded-md transition duration-300 hover:bg-primary hover:text-white'>Home</a>
+              <NavLink className={ linkClass } to='/'>
+                Home
+              </NavLink>
 
-              <a href="" className='px-5 py-2 rounded-md transition duration-300 hover:bg-primary hover:text-white'>Ingredients</a>
+              <NavLink className={ linkClass } to='/ingredients'>
+                Ingredients
+              </NavLink>
 
-              <a href="" className='px-5 py-2 rounded-md transition duration-300 hover:bg-primary hover:text-white'>Other Supplies</a>
+              <NavLink className={ linkClass } to='/other-supplies'>
+                Other Supplies
+              </NavLink>
 
-              <a href="" className='px-5 py-2 rounded-md transition duration-300 hover:bg-primary hover:text-white'>Pricing</a>
+              <NavLink className={ linkClass } to='/pricing'>
+                Pricing
+              </NavLink>
 
             </div>
 

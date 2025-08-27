@@ -1,5 +1,12 @@
 import { useState } from 'react';
 
+import { 
+  Route, 
+  createBrowserRouter, 
+  createRoutesFromElements, 
+  RouterProvider 
+} from 'react-router-dom';
+
 import Navbar from './components/Navbar';
 import Sidebar from './components/Sidebar';
 
@@ -33,41 +40,37 @@ const App = () => {
 
   const [recipeName, setRecipeName] = useState('');
 
-  return (
-    <div className='bg-sidebar'>
+  const router = createBrowserRouter(
+    createRoutesFromElements(<Route path='/' element={<MainLayout />}>
 
-      <Navbar />
+      <Route index element={<HomePage recipeName={recipeName} setRecipeName={setRecipeName} />} />
 
-      <HomePage recipeName={recipeName} setRecipeName={setRecipeName} />
-
-      <main className='flex'>
-        <IngredientsPage 
+      <Route path='/ingredients' element={<IngredientsPage 
           ingredients={ingredients} setIngredients={setIngredients}
           ingredientId={ingredientId} setIngredientId={setIngredientId}
           ingredientName={ingredientName} setIngredientName={setIngredientName} 
           ingredientUnitValue={ingredientUnitValue} setIngredientUnitValue={setIngredientUnitValue}
           ingredientUnitCost={ingredientUnitCost} setIngredientUnitCost={setIngredientUnitCost}
-        />        
-      </main>
+        />} 
+      />
 
-      <div className='flex'>
-          <OtherSuppliesPage
-            supplies={supplies} setSupplies={setSupplies}
-            supplyId={supplyId} setSupplyId={setSupplyId}
-            supplyName={supplyName} setSupplyName={setSupplyName}
-            supplyUnitValue={supplyUnitValue} setSupplyUnitValue={setSupplyUnitValue}
-            supplyUnitCost={supplyUnitCost} setSupplyUnitCost={setSupplyUnitCost}
-          />
-      </div>
+      <Route path='/other-supplies' element={<OtherSuppliesPage
+          supplies={supplies} setSupplies={setSupplies}
+          supplyId={supplyId} setSupplyId={setSupplyId}
+          supplyName={supplyName} setSupplyName={setSupplyName}
+          supplyUnitValue={supplyUnitValue} setSupplyUnitValue={setSupplyUnitValue}
+          supplyUnitCost={supplyUnitCost} setSupplyUnitCost={setSupplyUnitCost}
+        />} 
+      />
 
-      <PricingPage ingredients={ingredients} supplies={supplies} recipeName={recipeName} />
+      <Route path='/pricing' element={<PricingPage 
+        ingredients={ingredients} supplies={supplies} recipeName={recipeName} />} 
+      />
 
-      <Footer />
-      
-      <ToastContainer />
-      
-    </div>
-  )
+    </Route>)
+  );
+
+  return <RouterProvider router = { router } />
 
 }
 

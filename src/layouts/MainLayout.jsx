@@ -1,15 +1,19 @@
-import Navbar from "@/components/Navbar"
-import IngredientsPage from "@/components/pages/IngredientsPage"
-import Sidebar from "@/components/Sidebar"
-import { Button } from "@/components/ui/button"
+import Footer from "../components/Footer";
+import Navbar from "../components/Navbar";
+import HomePage from "../components/pages/HomePage";
+import { Outlet } from "react-router-dom";
+
 
 const MainLayout = () => {
   return (
-    <div>
+    <div className="bg-sidebar">
+      
       <Navbar />
-      <Sidebar />
-      <Button />
 
+      <Outlet />
+
+      <Footer />
+      
     </div>
   )
 }
