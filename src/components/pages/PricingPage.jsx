@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 
 import {
   Card,
@@ -96,14 +96,14 @@ const PricingPage = ({ ingredients, supplies, recipeName }) => {
 
     <div>
 
-      <div className="flex flex-row">
+      <div className="flex flex-wrap md:flex-nowrap gap-5 justify-center items-start p-5">
         <Card className='w-xl'>
 
           <CardHeader>
-            <CardTitle className='text-3xl'>
+            <CardTitle className='text-2xl md:text-3xl'>
               {mode === 'add' ? 'Select Ingredient' : 'Edit Ingredient'}
             </CardTitle>
-            <CardDescription className='text-[16px]'>
+            <CardDescription className='text-[14px] md:text-[16px]'>
               {mode === 'add' ? 'Select ingredient and enter quantity needed.' : 'Edit your ingredient details below.'}
             </CardDescription>
           </CardHeader>
@@ -118,11 +118,11 @@ const PricingPage = ({ ingredients, supplies, recipeName }) => {
         
         </Card>
 
-        <Card className='w-full'>
+        <Card className='w-xl md:w-full'>
 
           <CardHeader>
-            <CardTitle className='text-3xl'>Priced Ingredients Table</CardTitle>
-            <CardDescription className='text-[16px]'>See all of your priced ingredients info here.</CardDescription>
+            <CardTitle className='text-2xl md:text-3xl'>Priced Ingredients Table</CardTitle>
+            <CardDescription className='text-[14px] md:text-[16px]'>See all of your priced ingredients info here.</CardDescription>
           </CardHeader>
 
           <CardContent>
@@ -143,14 +143,14 @@ const PricingPage = ({ ingredients, supplies, recipeName }) => {
         </Card>
       </div>
 
-      <div className="flex flex-row">
+      <div className="flex flex-wrap md:flex-nowrap gap-5 justify-center items-start p-5">
           <Card className='w-xl'>
 
           <CardHeader>
-            <CardTitle className='text-3xl'>
+            <CardTitle className='text-2xl md:text-3xl'>
               {mode === 'add' ? 'Select Supply' : 'Edit Supply'}
             </CardTitle>
-            <CardDescription className='text-[16px]'>
+            <CardDescription className='text-[14px] md:text-[16px]'>
               {mode === 'add' ? 'Select supply and enter quantity needed.' : 'Edit your supply details below.'}
             </CardDescription>
           </CardHeader>
@@ -165,11 +165,11 @@ const PricingPage = ({ ingredients, supplies, recipeName }) => {
         
         </Card>
 
-        <Card className='w-full'>
+        <Card className='w-xl md:w-full'>
 
           <CardHeader>
-            <CardTitle className='text-3xl'>Priced Supplies Table</CardTitle>
-            <CardDescription className='text-[16px]'>See all of your priced supplies info here.</CardDescription>
+            <CardTitle className='text-2xl md:text-3xl'>Priced Supplies Table</CardTitle>
+            <CardDescription className='text-[14px] md:text-[16px]'>See all of your priced supplies info here.</CardDescription>
           </CardHeader>
 
           <CardContent>
@@ -190,15 +190,15 @@ const PricingPage = ({ ingredients, supplies, recipeName }) => {
         </Card>
       </div>
 
-      <div className="flex flex-row justify-around">
+      <div className="flex flex-wrap md:flex-nowrap gap-5 justify-center items-start p-5">
 
         <Card className='w-xl'>
 
           <CardHeader>
-            <CardTitle className='text-3xl'>
+            <CardTitle className='text-2xl md:text-3xl'>
               Recipe Information
             </CardTitle>
-            <CardDescription className='text-[16px]'>
+            <CardDescription className='text-[14px] md:text-[16px]'>
               Upload your recipe image and view it with the recipe name below.
             </CardDescription>
           </CardHeader>
@@ -214,10 +214,10 @@ const PricingPage = ({ ingredients, supplies, recipeName }) => {
         <Card className='w-xl'>
 
           <CardHeader>
-            <CardTitle className='text-3xl'>
+            <CardTitle className='text-2xl md:text-3xl'>
               Price It!
             </CardTitle>
-            <CardDescription className='text-[16px]'>
+            <CardDescription className='text-[14px] md:text-[16px]'>
               Enter desired target margin and see the calculated prices below.
             </CardDescription>
           </CardHeader>

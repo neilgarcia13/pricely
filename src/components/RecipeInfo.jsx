@@ -14,7 +14,6 @@ const RecipeInfo = ({recipeName}) => {
   return (
 
     <div>
-      
       <input 
         type="file" 
         id="fileInput" 
@@ -37,7 +36,7 @@ const RecipeInfo = ({recipeName}) => {
           
           <div className="flex justify-center mt-5 mb-5">
             <img src={selectedImage} alt="Recipe Image" 
-              className="max-w-96 h-96 border-4 rounded p-3"            
+              className="w-60 h-60 md:w-96 md:h-96 border-4 rounded p-3"            
             />
           </div>
 
@@ -45,7 +44,7 @@ const RecipeInfo = ({recipeName}) => {
       
       }
 
-      <h1 className="text-center font-bold text-xl mt-5">{recipeName ? `Recipe Name: ${recipeName}` : "No recipe name yet."}</h1>
+      <h1 className="text-center font-bold text-lg md:text-xl mt-5">{recipeName ? `Recipe Name: ${recipeName}` : "No recipe name yet."}</h1>
 
     </div>
 

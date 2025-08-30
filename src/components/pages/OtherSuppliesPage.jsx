@@ -38,15 +38,15 @@ const OtherSuppliesPage = ({
 
   return (
 
-    <div className="flex flex-row gap-5 w-full justify-center items-start mt-5 ml-5 mr-5">
+    <div className="flex flex-wrap md:flex-nowrap gap-5 justify-center items-start p-5">
 
       <Card className='w-xl'>
 
         <CardHeader>
-          <CardTitle className='text-3xl'>
+          <CardTitle className='text-2xl md:text-3xl'>
             {mode === 'add' ? 'Insert Supply' : 'Edit Supply'}
           </CardTitle>
-          <CardDescription className='text-[16px]'>
+          <CardDescription className='text-[14px] md:text-[16px]'>
             {mode === 'add' ? 'Enter your supply details below.' : 'Edit your supply details below.'}
           </CardDescription>
         </CardHeader>
@@ -71,8 +71,8 @@ const OtherSuppliesPage = ({
       <Card className='w-full'>
 
         <CardHeader>
-          <CardTitle className='text-3xl'>Other Supplies Table</CardTitle>
-          <CardDescription className='text-[16px]'>See all of your supplies info here.</CardDescription>
+          <CardTitle className='text-2xl md:text-3xl'>Other Supplies Table</CardTitle>
+          <CardDescription className='text-[14px] md:text-[16px]'>See all of your supplies info here.</CardDescription>
         </CardHeader>
 
         <CardContent>
