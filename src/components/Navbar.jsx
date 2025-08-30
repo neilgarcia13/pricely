@@ -13,85 +13,83 @@ const Navbar = () => {
   const [open, setOpen] = useState(true);
 
   return (
-    <div>
 
-      <nav className='bg-primary-foreground relative rounded-b-4xl w-full'>
+    <nav className='bg-primary-foreground sticky top-0 rounded-b-4xl w-full shadow-sm'>
 
-        <div className="flex h-20 items-center justify-between mx-5">
+      <div className="flex h-20 items-center justify-between mx-5">
 
-          <div className="flex flex-1 items-center justify-center md:text-2xl md:items-stretch md:justify-start">
+        <div className="flex flex-1 items-center justify-center md:text-2xl md:items-stretch md:justify-start">
 
-            <NavLink className='flex flex-shrink-0 gap-2 items-center mr-4' to='/'>
+          <NavLink className='flex flex-shrink-0 gap-2 items-center mr-4' to='/'>
 
-              <Calculator color='black' size={24}/>
-              <h1 className='text-lg md:text-2xl font-bold'>Selling Price Calculator</h1>
+            <Calculator color='black' size={24}/>
+            <h1 className='text-lg md:text-2xl font-bold'>Selling Price Calculator</h1>
 
-            </NavLink>
+          </NavLink>
 
-          </div>
+        </div>
 
-          <div className="ml-auto flex">
+        <div className="ml-auto flex">
 
-            <div className="hidden sm:flex space-x-2 items-center justify-center">
+          <div className="hidden sm:flex space-x-4 items-center justify-center">
 
-              <NavLink className={ linkClass } to='/'>
-                Home
-              </NavLink>
-
-              <NavLink className={ linkClass } to='/ingredients'>
-                Ingredients
-              </NavLink>
-
-              <NavLink className={ linkClass } to='/other-supplies'>
-                Other Supplies
-              </NavLink>
-
-              <NavLink className={ linkClass } to='/pricing'>
-                Pricing
-              </NavLink>
-
-            </div>
-
-            <div className="block sm:hidden">
-
-              <Hamburger 
-                toggle={setOpen}
-                toggled={open}
-              />              
-
-            </div>
-
-          </div>
-
-        </div>        
-
-        {open && 
-        <div className='sm:hidden bg-white w-screen h-[320px] absolute top-20'>
-
-          <div className='flex flex-col gap-3 justify-center items-center'>
-            <NavLink className='py-3 w-screen text-center text-lg transition duration-300 hover:bg-primary hover:text-white rounded' to='/'>
+            <NavLink className={ linkClass } to='/'>
               Home
             </NavLink>
 
-            <NavLink className='py-3 w-screen text-center text-lg transition duration-300 hover:bg-primary hover:text-white rounded' to='/ingredients'>
+            <NavLink className={ linkClass } to='/ingredients'>
               Ingredients
             </NavLink>
 
-            <NavLink className='py-3 w-screen text-center text-lg transition duration-300 hover:bg-primary hover:text-white rounded' to='/other-supplies'>
+            <NavLink className={ linkClass } to='/other-supplies'>
               Other Supplies
             </NavLink>
 
-            <NavLink className='py-3 w-screen text-center text-lg transition duration-300 hover:bg-primary hover:text-white rounded' to='/pricing'>
+            <NavLink className={ linkClass } to='/pricing'>
               Pricing
             </NavLink>
 
           </div>
 
-        </div>}
+          <div className="block sm:hidden">
 
-      </nav>      
+            <Hamburger 
+              toggle={setOpen}
+              toggled={open}
+            />              
+
+          </div>
+
+        </div>
+
+      </div>        
+
+      {open && 
+      <div className='sm:hidden bg-white w-screen h-[320px] absolute top-20'>
+
+        <div className='flex flex-col gap-3 justify-center items-center'>
+          <NavLink className='py-3 w-screen text-center text-lg transition duration-300 hover:bg-primary hover:text-white rounded' to='/' onClick={() => setOpen(false)}>
+            Home
+          </NavLink>
+
+          <NavLink className='py-3 w-screen text-center text-lg transition duration-300 hover:bg-primary hover:text-white rounded' to='/ingredients' onClick={() => setOpen(false)}>
+            Ingredients
+          </NavLink>
+
+          <NavLink className='py-3 w-screen text-center text-lg transition duration-300 hover:bg-primary hover:text-white rounded' to='/other-supplies' onClick={() => setOpen(false)}>
+            Other Supplies
+          </NavLink>
+
+          <NavLink className='py-3 w-screen text-center text-lg transition duration-300 hover:bg-primary hover:text-white rounded' to='/pricing' onClick={() => setOpen(false)}>
+            Pricing
+          </NavLink>
+
+        </div>
+
+      </div>}
+
+    </nav>      
       
-    </div>
   )
 }
 
