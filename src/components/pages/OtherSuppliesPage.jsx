@@ -9,7 +9,7 @@ import {
 } from "@/components/ui/card";
 
 import OtherSuppliesTable from "../tables/OtherSuppliesTable";
-import OtherSuppliesForm from "../OtherSuppliesForm";
+import OtherSuppliesForm from "../forms/OtherSuppliesForm";
 
 const OtherSuppliesPage = ({
   supplies, setSupplies,

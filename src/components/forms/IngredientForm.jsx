@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
-import UnitCombobox from "./UnitCombobox";
+import UnitCombobox from "../UnitCombobox";
 
 import { toast } from "react-toastify";
 

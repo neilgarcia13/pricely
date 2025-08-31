@@ -5,7 +5,7 @@ import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 
 import { toast } from "react-toastify";
-import IngredientsCombobox from "./IngredientsCombobox";
+import IngredientsCombobox from "../IngredientsCombobox";
 
 const PricedIngredientForm = ({ ingredients, ingredientFormState }) => {
 
