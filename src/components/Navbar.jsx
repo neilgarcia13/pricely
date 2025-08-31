@@ -23,7 +23,7 @@ const Navbar = () => {
           <NavLink className='flex flex-shrink-0 gap-2 items-center mr-4' to='/'>
 
             <img src={pricelyLogo} alt="Pricely!" className='w-[48px]'/>
-            <h1 className='text-lg md:text-2xl font-bold'>Pricely!</h1>
+            <h1 className='text-lg md:text-2xl font-extrabold'>Pricely!</h1>
 
           </NavLink>
 
