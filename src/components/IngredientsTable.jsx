@@ -10,7 +10,6 @@ import {
 import { Button } from "@/components/ui/button";
 import { toast } from "react-toastify";
 
-
 const IngredientsTable = ({ingredients, setIngredients, handleEditClick}) => {
 
   const deleteIngredient = (id) => {

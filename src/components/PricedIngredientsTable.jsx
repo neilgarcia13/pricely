@@ -24,11 +24,11 @@ const PricedIngredientsTable = ({
   return (
     <>
       <Table className='border-2'>
-        
+          
         <TableHeader>
           <TableRow>
             <TableHead className="w-[100px]">Ingredient</TableHead>
-            <TableHead className='text-center'>Quantity Needed</TableHead>
+            <TableHead className='text-center'>Qty Needed</TableHead>
             <TableHead className='text-center'>Unit</TableHead>
             <TableHead className='text-center'>Unit Cost</TableHead>
             <TableHead className="text-center">Cost</TableHead>

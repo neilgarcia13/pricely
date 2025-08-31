@@ -11,6 +11,7 @@ import { NavLink } from "react-router-dom";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 
+
 const Hero = ({recipeName, setRecipeName}) => {
 
   return (
@@ -23,7 +24,7 @@ const Hero = ({recipeName, setRecipeName}) => {
           </CardTitle>
 
           <CardDescription className='text-lg sm:text-xl md:text-2xl text-center mb-5'>
-            From kitchen costs to selling price -- an app where you can compute regular and discounted pricing based on ingredients and other supplies costs for your food business, made easy.
+            From kitchen costs to selling price -- an app where you can compute regular and discounted prices based on ingredients and other supplies costs for your food business, made easy.
           </CardDescription>
         </CardHeader>
 
