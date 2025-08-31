@@ -9,9 +9,9 @@ import {
 } from "@/components/ui/card";
 
 import PricedIngredientForm from "../PricedIngredientForm";
-import PricedIngredientsTable from "../PricedIngredientsTable";
+import PricedIngredientsTable from "../tables/PricedIngredientsTable";
 import PricedSuppliesForm from "../PricedSuppliesForm";
-import PricedSuppliesTable from "../PricedSuppliesTable";
+import PricedSuppliesTable from "../tables/PricedSuppliesTable";
 import RecipeInfo from "../RecipeInfo";
 import PricingSummary from "../PricingSummary";
 

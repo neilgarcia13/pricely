@@ -8,7 +8,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 
-import IngredientsTable from "../IngredientsTable";
+import IngredientsTable from "../tables/IngredientsTable";
 import IngredientForm from "../IngredientForm";
 
 const IngredientsPage = ({
