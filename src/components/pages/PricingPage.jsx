@@ -215,7 +215,7 @@ const PricingPage = ({ ingredients, supplies, recipeName }) => {
 
           <CardHeader>
             <CardTitle className='text-2xl md:text-3xl'>
-              Price It!
+              Price Wisely!
             </CardTitle>
             <CardDescription className='text-[14px] md:text-[16px]'>
               Enter desired target margin and see the calculated prices below.

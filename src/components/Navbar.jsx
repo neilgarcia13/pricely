@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { NavLink } from 'react-router-dom';
 
-import { Calculator } from 'lucide-react';
+import pricelyLogo from '../assets/images/pricely-logo.png';
 import { Divide as Hamburger } from 'hamburger-react'
 
 const Navbar = () => {
@@ -22,8 +22,8 @@ const Navbar = () => {
 
           <NavLink className='flex flex-shrink-0 gap-2 items-center mr-4' to='/'>
 
-            <Calculator color='black' size={24}/>
-            <h1 className='text-lg md:text-2xl font-bold'>Selling Price Calculator</h1>
+            <img src={pricelyLogo} alt="Pricely!" className='w-[48px]'/>
+            <h1 className='text-lg md:text-2xl font-bold'>Pricely!</h1>
 
           </NavLink>
 
